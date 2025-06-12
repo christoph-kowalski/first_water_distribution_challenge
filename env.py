@@ -48,7 +48,7 @@ class WaterChlorinationEnv(EpanetMsxControlEnv):
 
         return obs, {"scada_data": current_scada_data}
 
-    def _compute_reward_function(self, scada_data: ScadaData) -> float:
+    def _compute_reward_function_simple(self, scada_data: ScadaData) -> float:
         """
         Computes the current reward based on the current sensors readings (i.e. SCADA data).
         Sums up (negative) residuals for out of bounds Cl concentrations at nodes -- i.e.
@@ -70,8 +70,6 @@ class WaterChlorinationEnv(EpanetMsxControlEnv):
         # Sum up (negative) residuals for out of bounds Cl concentrations at nodes -- i.e.
         # reward of zero means everythings is okay, while a negative reward
         # denotes Cl concentration bound violations
-        reward = 0.
-
         # Regulation Limits (taken from the evaluation metrics)
         upper_cl_bound = .4  # (mg/l)
         lower_cl_bound = .2  # (mg/l)
@@ -102,4 +100,32 @@ class WaterChlorinationEnv(EpanetMsxControlEnv):
         # Combine
         total_reward = -low_penalty - high_penalty + safe_reward
 
-        return reward
+        return total_reward
+
+    def _compute_reward_function(self, scada_data: ScadaData) -> float:
+        """
+        Asymmetric Gaussian reward centered on ideal Cl₂ concentration (0.3 mg/L).
+        Penalizes low concentrations more than high ones.
+        """
+        ideal_cl = 0.3
+        sigma = 0.05
+        low_concentration_penalty_factor = 0.5  # Penalize low Cl₂ more
+
+        if self.__sensor_config_reward is None:
+            self.__sensor_config_reward = SensorConfig.create_empty_sensor_config(scada_data.sensor_config)
+            self.__sensor_config_reward.bulk_species_node_sensors = {"CL2": scada_data.sensor_config.nodes}
+        scada_data.change_sensor_config(self.__sensor_config_reward)
+
+        nodes_quality = scada_data.get_data_bulk_species_node_concentration(
+            {"CL2": scada_data.sensor_config.nodes}
+        )
+
+        deviations = nodes_quality - ideal_cl
+        base_rewards = np.exp(-(deviations ** 2) / (2 * sigma ** 2))
+
+        # Penalize low concentrations more
+        low_mask = nodes_quality < ideal_cl
+        base_rewards[low_mask] *= low_concentration_penalty_factor
+
+        total_reward = np.sum(base_rewards)
+        return float(total_reward)
