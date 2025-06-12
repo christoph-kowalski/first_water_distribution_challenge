@@ -83,10 +83,23 @@ class WaterChlorinationEnv(EpanetMsxControlEnv):
 
         nodes_quality = scada_data.get_data_bulk_species_node_concentration({"CL2": scada_data.sensor_config.nodes})
 
-        upper_bound_violation_idx = nodes_quality > upper_cl_bound
-        reward += -1. * np.sum(nodes_quality[upper_bound_violation_idx] - upper_cl_bound)
+            # Identify violations
+        low_violations = nodes_quality < lower_cl_bound
+        high_violations = nodes_quality > upper_cl_bound
+        in_range = (nodes_quality >= lower_cl_bound) & (nodes_quality <= upper_cl_bound)
 
-        lower_bound_violation_idx = nodes_quality < lower_cl_bound
-        reward += np.sum(nodes_quality[lower_bound_violation_idx] - lower_cl_bound)
+        # Penalize low concentrations more harshly (quadratic penalty)
+        low_diffs = lower_cl_bound - nodes_quality[low_violations]
+        low_penalty = np.sum(np.square(low_diffs))
+
+        # Penalize high concentrations linearly
+        high_diffs = nodes_quality[high_violations] - upper_cl_bound
+        high_penalty = np.sum(high_diffs)
+
+        # Reward for values within bounds
+        safe_reward = np.sum(in_range) * 0.1
+
+        # Combine
+        total_reward = -low_penalty - high_penalty + safe_reward
 
         return reward

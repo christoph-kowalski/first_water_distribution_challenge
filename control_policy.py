@@ -50,11 +50,12 @@ class ChlorinationControlPolicyRandom(ChlorinationControlPolicy):
     def compute_action(self, observations: np.ndarray) -> np.ndarray:
         return self._gym_action_space.sample()
 
+
 class SB3PolicyWrapper(ChlorinationControlPolicy):
     def __init__(self, model: BaseAlgorithm, env):
         super().__init__(env)
         self.model = model
 
     def compute_action(self, observations: np.ndarray) -> np.ndarray:
-        action, _ = self.model.predict(observations, deterministic=True)
+        action, _ = self.model.predict(observations, deterministic=False)
         return action
