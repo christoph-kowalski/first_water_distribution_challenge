@@ -109,7 +109,7 @@ class WaterChlorinationEnv(EpanetMsxControlEnv):
         """
         ideal_cl = 0.3
         sigma = 0.05
-        low_concentration_penalty_factor = 0.5  # Penalize low Cl₂ more
+        low_concentration_penalty_factor = 1  # Penalize low Cl₂ more
 
         if self.__sensor_config_reward is None:
             self.__sensor_config_reward = SensorConfig.create_empty_sensor_config(scada_data.sensor_config)
@@ -119,13 +119,26 @@ class WaterChlorinationEnv(EpanetMsxControlEnv):
         nodes_quality = scada_data.get_data_bulk_species_node_concentration(
             {"CL2": scada_data.sensor_config.nodes}
         )
+        cl2_concentrations = nodes_quality
+        rewards = np.zeros_like(cl2_concentrations)
 
-        deviations = nodes_quality - ideal_cl
-        base_rewards = np.exp(-(deviations ** 2) / (2 * sigma ** 2))
+        # Masks
+        gaussian_mask = (cl2_concentrations >= 0.2) & (cl2_concentrations <= 0.4)
+        left_mask = cl2_concentrations < 0.2
+        right_mask = cl2_concentrations > 0.4
 
-        # Penalize low concentrations more
-        low_mask = nodes_quality < ideal_cl
-        base_rewards[low_mask] *= low_concentration_penalty_factor
+        # Gaussian in [0.2, 0.4]
+        deviations = cl2_concentrations[gaussian_mask] - ideal_cl
+        rewards[gaussian_mask] = np.exp(-(deviations ** 2) / (2 * sigma ** 2))
 
-        total_reward = np.sum(base_rewards)
-        return float(total_reward)
+        # Get Gaussian values at boundaries
+        reward_at_0_2 = np.exp(-((0.2 - ideal_cl) ** 2) / (2 * sigma ** 2))
+        reward_at_0_4 = np.exp(-((0.4 - ideal_cl) ** 2) / (2 * sigma ** 2))
+
+        # Linear left region: from -1 to reward_at_0_2 between 0 and 0.2
+        rewards[left_mask] = ((reward_at_0_2 + 1) / 0.2) * cl2_concentrations[left_mask] - 1
+
+        # Linear right region: from reward_at_0_4 to -1 between 0.4 and 0.6
+        rewards[right_mask] = -((reward_at_0_4 + 1) / 0.2) * (cl2_concentrations[right_mask] - 0.4) + reward_at_0_4
+        return float(np.mean(rewards))
+
