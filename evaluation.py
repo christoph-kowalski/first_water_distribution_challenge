@@ -32,7 +32,8 @@ def evaluate(policy: ChlorinationControlPolicy, env: WaterChlorinationEnv) -> di
     actions = []
 
     obs, _ = env.reset()
-    while True:
+    steps = 0
+    while steps < 5000:
         action = policy(obs)
         actions.append(action)
 
@@ -45,7 +46,7 @@ def evaluate(policy: ChlorinationControlPolicy, env: WaterChlorinationEnv) -> di
             scada_data = current_scada_data
         else:
             scada_data.concatenate(current_scada_data)
-
+        steps += 1
     env.close()
     print("Done with simulation")
 
