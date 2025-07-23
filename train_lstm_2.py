@@ -24,7 +24,7 @@ import matplotlib.pyplot as plt
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import MinMaxScaler
 import joblib
-
+from tensorflow.keras.layers import Bidirectional
 print(f"TensorFlow Version: {tf.__version__}")
 
 # ==============================================================================
@@ -52,8 +52,8 @@ EPOCHS = 100            # Max number of training epochs
 BATCH_SIZE = 128        # Batch size for training
 
 # --- File Paths ---
-SCALER_PATH = 'train_data_100/data_scaler_episodic_l12_h15steps_big_net_new.gz'
-BEST_MODEL_PATH = 'train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new.h5'
+SCALER_PATH = 'train_data_100/data_scaler_episodic_l12_h15steps_bidirectional_net_new.gz'
+BEST_MODEL_PATH = 'train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new.h5'
 
 # ==============================================================================
 #  HELPER FUNCTIONS
@@ -180,9 +180,9 @@ if __name__ == "__main__":
     print("\n--- Step 4: Building the LSTM Model ---")
     model = Sequential([
         Input(shape=(LOOKBACK, NUM_TOTAL_INPUT_FEATURES)), # Input includes obs + actions
-        LSTM(units=LSTM_UNITS_1, return_sequences=True),
+        Bidirectional(LSTM(units=LSTM_UNITS_1, return_sequences=True)),
         Dropout(DROPOUT_RATE),
-        LSTM(units=LSTM_UNITS_2),
+        Bidirectional(LSTM(units=LSTM_UNITS_2)),
         Dropout(DROPOUT_RATE),
         Dense(units=DENSE_UNITS, activation='relu'),
         Dense(units=HORIZON * NUM_TARGET_FEATURES), # Output predicts only obs
@@ -246,7 +246,7 @@ if __name__ == "__main__":
     plt.ylabel('Observation Value (Original Scale)')
     plt.legend()
     plt.grid(True)
-    plt.savefig("true_vs_predicted_l12_h15steps_big_net.png")
+    plt.savefig("true_vs_predicted_l12_h15steps_bidirectional_net.png")
 
     print("\nTraining process complete.")
     print(f"Best model saved to '{BEST_MODEL_PATH}'")
