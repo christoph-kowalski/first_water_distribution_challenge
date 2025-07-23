@@ -1,0 +1,45 @@
+Process 0 of Job 152437 with the local id 0 using gpu id              +++0 (we may use gpu: 0 on worker-2.GPU.CIT-EC.NET)
+computing on NVIDIA A40
+done
+2025-06-12 13:56:13.657991: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1749729373.684745  435572 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1749729373.692654  435572 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1749729373.732978  435572 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1749729373.733014  435572 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1749729373.733020  435572 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1749729373.733026  435572 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+2025-06-12 13:56:13.743063: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+PPO with MlpPolicy and 10_000_000 timesteps
+Using cpu device
+Wrapping the env with a `Monitor` wrapper
+Wrapping the env in a DummyVecEnv.
+Traceback (most recent call last):
+  File "/homes/ckowalski/Water_competition/water_challenge/train_reinforcement_agent.py", line 18, in <module>
+    model.learn(total_timesteps=10_000_000)
+  File "/homes/ckowalski/miniconda3/lib/python3.12/site-packages/stable_baselines3/sac/sac.py", line 308, in learn
+    return super().learn(
+           ^^^^^^^^^^^^^^
+  File "/homes/ckowalski/miniconda3/lib/python3.12/site-packages/stable_baselines3/common/off_policy_algorithm.py", line 328, in learn
+    rollout = self.collect_rollouts(
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/homes/ckowalski/miniconda3/lib/python3.12/site-packages/stable_baselines3/common/off_policy_algorithm.py", line 560, in collect_rollouts
+    new_obs, rewards, dones, infos = env.step(actions)
+                                     ^^^^^^^^^^^^^^^^^
+  File "/homes/ckowalski/miniconda3/lib/python3.12/site-packages/stable_baselines3/common/vec_env/base_vec_env.py", line 222, in step
+    return self.step_wait()
+           ^^^^^^^^^^^^^^^^
+  File "/homes/ckowalski/miniconda3/lib/python3.12/site-packages/stable_baselines3/common/vec_env/dummy_vec_env.py", line 59, in step_wait
+    obs, self.buf_rews[env_idx], terminated, truncated, self.buf_infos[env_idx] = self.envs[env_idx].step(  # type: ignore[assignment]
+                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/homes/ckowalski/miniconda3/lib/python3.12/site-packages/stable_baselines3/common/monitor.py", line 94, in step
+    observation, reward, terminated, truncated, info = self.env.step(action)
+                                                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/homes/ckowalski/miniconda3/lib/python3.12/site-packages/epyt_control/envs/rl_env.py", line 252, in step
+    current_reward = self._compute_reward_function(deepcopy(current_scada_data))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/homes/ckowalski/Water_competition/water_challenge/env.py", line 123, in _compute_reward_function
+    rewards = np.zeros_like(cl2_concentrations)
+                            ^^^^^^^^^^^^^^^^^^
+NameError: name 'cl2_concentrations' is not defined. Did you mean: 'cl2_concentration'?

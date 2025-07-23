@@ -1,0 +1,205 @@
+Process 0 of Job 157610 with the local id 0 using gpu id              +++0 (we may use gpu: 0 on worker-2.GPU.CIT-EC.NET)
+computing on NVIDIA A40
+done
+PyTorch Version: 2.7.0+cu126
+CUDA Available: True
+Using device: cuda
+
+--- Step 1: Loading User-Provided Data ---
+Loading and restructuring data from 10 files...
+
+--- Step 2: Preprocessing Data ---
+Data scaled and scaler saved to 'train_data_100/data_scaler_episodic_l12_h15steps_bidirectional_net_new_pytorch.gz'
+Creating sequences for 1000 episodes...
+Shape of X: (838000, 12, 24), Shape of y: (838000, 15, 19)
+
+--- Step 3: Splitting Data ---
+
+--- Step 4: Creating PyTorch DataLoaders ---
+Created 5238 training batches and 1310 validation batches.
+
+--- Step 5: Initializing Model, Loss, and Optimizer ---
+LSTMPredictor(
+  (lstm1): LSTM(24, 256, batch_first=True, bidirectional=True)
+  (dropout1): Dropout(p=0.2, inplace=False)
+  (lstm2): LSTM(512, 128, batch_first=True, bidirectional=True)
+  (dropout2): Dropout(p=0.2, inplace=False)
+  (dense1): Linear(in_features=256, out_features=64, bias=True)
+  (relu): ReLU()
+  (dense2): Linear(in_features=64, out_features=285, bias=True)
+)
+
+--- Step 6: Training the Model ---
+Epoch 1/100 - Train Loss: 0.000706, Val Loss: 0.000265
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000265)
+Epoch 2/100 - Train Loss: 0.000283, Val Loss: 0.000211
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000211)
+Epoch 3/100 - Train Loss: 0.000232, Val Loss: 0.000172
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000172)
+Epoch 4/100 - Train Loss: 0.000205, Val Loss: 0.000162
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000162)
+Epoch 5/100 - Train Loss: 0.000185, Val Loss: 0.000144
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000144)
+Epoch 6/100 - Train Loss: 0.000171, Val Loss: 0.000130
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000130)
+Epoch 7/100 - Train Loss: 0.000159, Val Loss: 0.000123
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000123)
+Epoch 8/100 - Train Loss: 0.000150, Val Loss: 0.000120
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000120)
+Epoch 9/100 - Train Loss: 0.000142, Val Loss: 0.000112
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000112)
+Epoch 10/100 - Train Loss: 0.000136, Val Loss: 0.000117
+Epoch 11/100 - Train Loss: 0.000130, Val Loss: 0.000145
+Epoch 12/100 - Train Loss: 0.000127, Val Loss: 0.000110
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000110)
+Epoch 13/100 - Train Loss: 0.000124, Val Loss: 0.000103
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000103)
+Epoch 14/100 - Train Loss: 0.000121, Val Loss: 0.000117
+Epoch 15/100 - Train Loss: 0.000117, Val Loss: 0.000094
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000094)
+Epoch 16/100 - Train Loss: 0.000115, Val Loss: 0.000094
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000094)
+Epoch 17/100 - Train Loss: 0.000112, Val Loss: 0.000130
+Epoch 18/100 - Train Loss: 0.000112, Val Loss: 0.000087
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000087)
+Epoch 19/100 - Train Loss: 0.000109, Val Loss: 0.000135
+Epoch 20/100 - Train Loss: 0.000109, Val Loss: 0.000101
+Epoch 21/100 - Train Loss: 0.000106, Val Loss: 0.000085
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000085)
+Epoch 22/100 - Train Loss: 0.000106, Val Loss: 0.000083
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000083)
+Epoch 23/100 - Train Loss: 0.000102, Val Loss: 0.000083
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000083)
+Epoch 24/100 - Train Loss: 0.000101, Val Loss: 0.000084
+Epoch 25/100 - Train Loss: 0.000101, Val Loss: 0.000082
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000082)
+Epoch 26/100 - Train Loss: 0.000113, Val Loss: 0.000113
+Epoch 27/100 - Train Loss: 0.000103, Val Loss: 0.000105
+Epoch 28/100 - Train Loss: 0.000101, Val Loss: 0.000079
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000079)
+Epoch 29/100 - Train Loss: 0.000099, Val Loss: 0.000080
+Epoch 30/100 - Train Loss: 0.000098, Val Loss: 0.000077
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000077)
+Epoch 31/100 - Train Loss: 0.000096, Val Loss: 0.000078
+Epoch 32/100 - Train Loss: 0.000095, Val Loss: 0.000075
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000075)
+Epoch 33/100 - Train Loss: 0.000094, Val Loss: 0.000074
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000074)
+Epoch 34/100 - Train Loss: 0.000094, Val Loss: 0.000075
+Epoch 35/100 - Train Loss: 0.000092, Val Loss: 0.000073
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000073)
+Epoch 36/100 - Train Loss: 0.000093, Val Loss: 0.000073
+Epoch 37/100 - Train Loss: 0.000090, Val Loss: 0.000071
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000071)
+Epoch 38/100 - Train Loss: 0.000091, Val Loss: 0.000073
+Epoch 39/100 - Train Loss: 0.000090, Val Loss: 0.000071
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000071)
+Epoch 40/100 - Train Loss: 0.000088, Val Loss: 0.000072
+Epoch 41/100 - Train Loss: 0.000088, Val Loss: 0.000069
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000069)
+Epoch 42/100 - Train Loss: 0.000088, Val Loss: 0.000069
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000069)
+Epoch 43/100 - Train Loss: 0.000087, Val Loss: 0.000069
+Epoch 44/100 - Train Loss: 0.000086, Val Loss: 0.000069
+Epoch 45/100 - Train Loss: 0.000087, Val Loss: 0.000067
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000067)
+Epoch 46/100 - Train Loss: 0.000084, Val Loss: 0.000067
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000067)
+Epoch 47/100 - Train Loss: 0.000086, Val Loss: 0.000081
+Epoch 48/100 - Train Loss: 0.000084, Val Loss: 0.000066
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000066)
+Epoch 49/100 - Train Loss: 0.000084, Val Loss: 0.000069
+Epoch 50/100 - Train Loss: 0.000084, Val Loss: 0.000065
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000065)
+Epoch 51/100 - Train Loss: 0.000083, Val Loss: 0.000068
+Epoch 52/100 - Train Loss: 0.000084, Val Loss: 0.000067
+Epoch 53/100 - Train Loss: 0.000081, Val Loss: 0.000065
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000065)
+Epoch 54/100 - Train Loss: 0.000082, Val Loss: 0.000065
+Epoch 55/100 - Train Loss: 0.000081, Val Loss: 0.000063
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000063)
+Epoch 56/100 - Train Loss: 0.000081, Val Loss: 0.000064
+Epoch 57/100 - Train Loss: 0.000082, Val Loss: 0.000063
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000063)
+Epoch 58/100 - Train Loss: 0.000080, Val Loss: 0.000063
+Epoch 59/100 - Train Loss: 0.000081, Val Loss: 0.000062
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000062)
+Epoch 60/100 - Train Loss: 0.000079, Val Loss: 0.000064
+Epoch 61/100 - Train Loss: 0.000079, Val Loss: 0.000062
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000062)
+Epoch 62/100 - Train Loss: 0.000081, Val Loss: 0.000062
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000062)
+Epoch 63/100 - Train Loss: 0.000080, Val Loss: 0.000062
+Epoch 64/100 - Train Loss: 0.000079, Val Loss: 0.000062
+Epoch 65/100 - Train Loss: 0.000079, Val Loss: 0.000062
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000062)
+Epoch 66/100 - Train Loss: 0.000079, Val Loss: 0.000063
+Epoch 67/100 - Train Loss: 0.000079, Val Loss: 0.000061
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000061)
+Epoch 68/100 - Train Loss: 0.000078, Val Loss: 0.000061
+Epoch 69/100 - Train Loss: 0.000078, Val Loss: 0.000062
+Epoch 70/100 - Train Loss: 0.000077, Val Loss: 0.000061
+Epoch 71/100 - Train Loss: 0.000079, Val Loss: 0.000061
+Epoch 72/100 - Train Loss: 0.000078, Val Loss: 0.000060
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000060)
+Epoch 73/100 - Train Loss: 0.000076, Val Loss: 0.000060
+Epoch 74/100 - Train Loss: 0.000077, Val Loss: 0.000060
+Epoch 75/100 - Train Loss: 0.000077, Val Loss: 0.000060
+Epoch 76/100 - Train Loss: 0.000076, Val Loss: 0.000060
+Epoch 77/100 - Train Loss: 0.000076, Val Loss: 0.000059
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000059)
+Epoch 78/100 - Train Loss: 0.000077, Val Loss: 0.000059
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000059)
+Epoch 79/100 - Train Loss: 0.000076, Val Loss: 0.000063
+Epoch 80/100 - Train Loss: 0.000075, Val Loss: 0.000059
+Epoch 81/100 - Train Loss: 0.000075, Val Loss: 0.000060
+Epoch 82/100 - Train Loss: 0.000075, Val Loss: 0.000059
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000059)
+Epoch 83/100 - Train Loss: 0.000076, Val Loss: 0.000062
+Epoch 84/100 - Train Loss: 0.000076, Val Loss: 0.000059
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000059)
+Epoch 85/100 - Train Loss: 0.000074, Val Loss: 0.000059
+Epoch 86/100 - Train Loss: 0.000075, Val Loss: 0.000059
+Epoch 87/100 - Train Loss: 0.000075, Val Loss: 0.000058
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000058)
+Epoch 88/100 - Train Loss: 0.000075, Val Loss: 0.000059
+Epoch 89/100 - Train Loss: 0.000075, Val Loss: 0.000059
+Epoch 90/100 - Train Loss: 0.000074, Val Loss: 0.000057
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000057)
+Epoch 91/100 - Train Loss: 0.000074, Val Loss: 0.000058
+Epoch 92/100 - Train Loss: 0.000074, Val Loss: 0.000058
+Epoch 93/100 - Train Loss: 0.000075, Val Loss: 0.000058
+Epoch 94/100 - Train Loss: 0.000073, Val Loss: 0.000057
+Epoch 95/100 - Train Loss: 0.000074, Val Loss: 0.000058
+Epoch 96/100 - Train Loss: 0.000073, Val Loss: 0.000057
+Epoch 97/100 - Train Loss: 0.000074, Val Loss: 0.000057
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_bidirectional_net_new_pytorch.pth (Val Loss: 0.000057)
+Epoch 98/100 - Train Loss: 0.000073, Val Loss: 0.000057
+Epoch 99/100 - Train Loss: 0.000073, Val Loss: 0.000058
+Epoch 100/100 - Train Loss: 0.000073, Val Loss: 0.000057
+
+--- Step 7: Evaluating and Visualizing Results ---
+Loading best model for final evaluation...
+Traceback (most recent call last):
+  File "/homes/ckowalski/Water_competition/water_challenge/train_lstm_pytorch.py", line 236, in <module>
+    predictions_scaled_tensor = best_model(X_val_tensor)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/homes/ckowalski/miniconda3/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/homes/ckowalski/miniconda3/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/homes/ckowalski/Water_competition/water_challenge/train_lstm_pytorch.py", line 104, in forward
+    x, _ = self.lstm2(x)
+           ^^^^^^^^^^^^^
+  File "/homes/ckowalski/miniconda3/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/homes/ckowalski/miniconda3/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/homes/ckowalski/miniconda3/lib/python3.12/site-packages/torch/nn/modules/rnn.py", line 1124, in forward
+    result = _VF.lstm(
+             ^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 34.06 GiB. GPU 0 has a total capacity of 44.45 GiB of which 7.66 GiB is free. Including non-PyTorch memory, this process has 36.78 GiB memory in use. Of the allocated memory 7.25 GiB is allocated by PyTorch, and 29.21 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

@@ -1,0 +1,58 @@
+Process 0 of Job 157639 with the local id 0 using gpu id              +++0 (we may use gpu: 0 on worker-2.GPU.CIT-EC.NET)
+computing on NVIDIA A40
+done
+PyTorch Version: 2.7.0+cu126
+CUDA Available: True
+Using device: cuda
+
+--- Step 1: Loading User-Provided Data ---
+Loading and restructuring data from 10 files...
+
+--- Step 2: Preprocessing Data ---
+Data scaled and scaler saved to 'train_data_100/data_scaler_episodic_l12_h15steps_big_net_new_pytorch.gz'
+Creating sequences for 1000 episodes...
+Shape of X: (838000, 12, 24), Shape of y: (838000, 15, 19)
+
+--- Step 3: Splitting Data ---
+
+--- Step 4: Creating PyTorch DataLoaders ---
+Created 5238 training batches and 1310 validation batches.
+
+--- Step 5: Initializing Model, Loss, and Optimizer ---
+LSTMPredictor(
+  (lstm1): LSTM(24, 256, batch_first=True)
+  (dropout1): Dropout(p=0.2, inplace=False)
+  (lstm2): LSTM(512, 128, batch_first=True)
+  (dropout2): Dropout(p=0.2, inplace=False)
+  (dense1): Linear(in_features=256, out_features=64, bias=True)
+  (relu): ReLU()
+  (dense2): Linear(in_features=64, out_features=285, bias=True)
+)
+
+--- Step 6: Training the Model ---
+Traceback (most recent call last):
+  File "/homes/ckowalski/Water_competition/water_challenge/train_lstm_pytorch.py", line 178, in <module>
+    prediction = model(batch_X)   # Forward pass
+                 ^^^^^^^^^^^^^^
+  File "/homes/ckowalski/miniconda3/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/homes/ckowalski/miniconda3/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/homes/ckowalski/Water_competition/water_challenge/train_lstm_pytorch.py", line 104, in forward
+    x, _ = self.lstm2(x)
+           ^^^^^^^^^^^^^
+  File "/homes/ckowalski/miniconda3/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/homes/ckowalski/miniconda3/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/homes/ckowalski/miniconda3/lib/python3.12/site-packages/torch/nn/modules/rnn.py", line 1101, in forward
+    self.check_forward_args(input, hx, batch_sizes)
+  File "/homes/ckowalski/miniconda3/lib/python3.12/site-packages/torch/nn/modules/rnn.py", line 1002, in check_forward_args
+    self.check_input(input, batch_sizes)
+  File "/homes/ckowalski/miniconda3/lib/python3.12/site-packages/torch/nn/modules/rnn.py", line 314, in check_input
+    raise RuntimeError(
+RuntimeError: input.size(-1) must be equal to input_size. Expected 512, got 256

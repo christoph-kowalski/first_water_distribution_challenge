@@ -1,0 +1,80 @@
+import os
+import wandb
+from wandb.integration.sb3 import WandbCallback
+
+from stable_baselines3 import PPO
+from stable_baselines3.common.callbacks import EvalCallback
+from stable_baselines3.common.env_util import make_vec_env # <-- Import this
+import gymnasium as gym 
+from stable_baselines3 import PPO
+from stable_baselines3.common.env_checker import check_env
+from sb3_contrib import RecurrentPPO
+# Assuming your environment definition is in env.py
+from env import WaterChlorinationEnv 
+from enriched_env_wrapper_version2 import EnrichedStateWrapper 
+from scenarios import load_scenario
+
+# This guard is CRITICAL for parallelization
+if __name__ == "__main__":
+    # ==================================================================
+    #  1. Configuration Dictionary
+    # ==================================================================
+    config = {
+        "policy_type": "MlpPolicy",
+        "total_timesteps": 2_000_000,
+        "env_id": "WaterChlorination-v0",
+        "scenario_id": 0,
+        "num_cpu": 8,  # <-- Number of parallel environments to run
+        "learning_rate": 1e-4,
+        "n_steps": 4096,
+        "batch_size": 128,
+        "n_epochs": 20,
+        "gamma": 0.995,
+        "gae_lambda": 0.95,
+        "ent_coef": 0.01,
+        "policy_kwargs": dict(net_arch=dict(pi=[128, 128], vf=[128, 128]))
+    }
+    
+    # Initialize W&B Run
+    run = wandb.init(
+        project="water-chlorine-control-speed-test",
+        config=config,
+        sync_tensorboard=True,
+        monitor_gym=True,
+        save_code=True,
+    )
+
+    # ==================================================================
+    #  2. Create the Parallelized Environment
+    # ==================================================================
+    # This function will create `num_cpu` copies of your environment,
+    # each wrapped and running in its own process.
+    train_env = make_vec_env(
+        env_id=WaterChlorinationEnv,      # Pass the class, not an instance
+        n_envs=config["num_cpu"],         # Number of parallel processes
+        env_kwargs=dict(**load_scenario(scenario_id=config["scenario_id"])), # Args for the env
+        wrapper_class=EnrichedStateWrapper # Your wrapper is applied to each env automatically
+    )
+    
+    # The evaluation environment can remain a single instance
+    eval_env = EnrichedStateWrapper(WaterChlorinationEnv(**load_scenario(scenario_id=config["scenario_id"])))
+
+    # Set up Callbacks (same as before)
+    wandb_callback = WandbCallback(...)
+    eval_callback = EvalCallback(eval_env, ...)
+
+    # --- Initialize PPO agent ---
+    # The agent automatically detects that it's a vectorized (parallel) environment.
+    model = PPO(
+        policy=config["policy_type"],
+        env=train_env, # <-- Pass the vectorized env here
+        # ... other hyperparameters ...
+    )
+
+    # --- Train the Model ---
+    model.learn(
+        total_timesteps=config["total_timesteps"],
+        callback=[wandb_callback, eval_callback]
+    )
+
+    run.finish()

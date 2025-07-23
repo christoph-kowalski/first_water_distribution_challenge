@@ -1,0 +1,21 @@
+Process 0 of Job 157614 with the local id 0 using gpu id              +++0 (we may use gpu: 0 on servant-1.GPU.CIT-EC.NET)
+computing on Tesla P100-PCIE-16GB
+done
+2025-07-23 08:47:05.784435: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1753253225.836230 2742182 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1753253225.854420 2742182 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1753253225.903354 2742182 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1753253225.903409 2742182 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1753253225.903417 2742182 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1753253225.903424 2742182 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+2025-07-23 08:47:05.916617: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+wandb: Currently logged in as: christoph-kowalski to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.21.0
+wandb: Run data is saved locally in /homes/ckowalski/Water_competition/water_challenge/wandb/run-20250723_084711-gy9igynn
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run fiery-bee-8
+wandb: ⭐️ View project at https://wandb.ai/christoph-kowalski/water-chlorine-control-speed-test
+wandb: 🚀 View run at https://wandb.ai/christoph-kowalski/water-chlorine-control-speed-test/runs/gy9igynn
+slurmstepd-servant-1: error: *** JOB 157614 ON servant-1 CANCELLED AT 2025-07-23T08:47:15 ***

@@ -1,0 +1,4 @@
+Process 0 of Job 157069 with the local id 0 using gpu id              +++0 (we may use gpu: 0 on servant-2.GPU.CIT-EC.NET)
+computing on Tesla P100-PCIE-16GB
+done
+python: can't open file '/homes/ckowalski/Water_competition/water_challenge/train_lstm2.py': [Errno 2] No such file or directory

@@ -1,0 +1,186 @@
+Process 0 of Job 157642 with the local id 0 using gpu id              +++0 (we may use gpu: 0 on worker-2.GPU.CIT-EC.NET)
+computing on NVIDIA A40
+done
+PyTorch Version: 2.7.0+cu126
+CUDA Available: True
+Using device: cuda
+
+--- Step 1: Loading User-Provided Data ---
+Loading and restructuring data from 10 files...
+
+--- Step 2: Preprocessing Data ---
+Data scaled and scaler saved to 'train_data_100/data_scaler_episodic_l12_h15steps_big_net_new_pytorch.gz'
+Creating sequences for 1000 episodes...
+Shape of X: (838000, 12, 24), Shape of y: (838000, 15, 19)
+
+--- Step 3: Splitting Data ---
+
+--- Step 4: Creating PyTorch DataLoaders ---
+Created 5238 training batches and 1310 validation batches.
+
+--- Step 5: Initializing Model, Loss, and Optimizer ---
+LSTMPredictor(
+  (lstm1): LSTM(24, 256, batch_first=True)
+  (dropout1): Dropout(p=0.2, inplace=False)
+  (lstm2): LSTM(256, 128, batch_first=True)
+  (dropout2): Dropout(p=0.2, inplace=False)
+  (dense1): Linear(in_features=128, out_features=64, bias=True)
+  (relu): ReLU()
+  (dense2): Linear(in_features=64, out_features=285, bias=True)
+)
+
+--- Step 6: Training the Model ---
+Epoch 1/100 - Train Loss: 0.000824, Val Loss: 0.000320
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000320)
+Epoch 2/100 - Train Loss: 0.000328, Val Loss: 0.000259
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000259)
+Epoch 3/100 - Train Loss: 0.000279, Val Loss: 0.000222
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000222)
+Epoch 4/100 - Train Loss: 0.000246, Val Loss: 0.000204
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000204)
+Epoch 5/100 - Train Loss: 0.000223, Val Loss: 0.000183
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000183)
+Epoch 6/100 - Train Loss: 0.000205, Val Loss: 0.000165
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000165)
+Epoch 7/100 - Train Loss: 0.000192, Val Loss: 0.000152
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000152)
+Epoch 8/100 - Train Loss: 0.000180, Val Loss: 0.000168
+Epoch 9/100 - Train Loss: 0.000171, Val Loss: 0.000145
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000145)
+Epoch 10/100 - Train Loss: 0.000164, Val Loss: 0.000128
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000128)
+Epoch 11/100 - Train Loss: 0.000158, Val Loss: 0.000124
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000124)
+Epoch 12/100 - Train Loss: 0.000154, Val Loss: 0.000130
+Epoch 13/100 - Train Loss: 0.000148, Val Loss: 0.000131
+Epoch 14/100 - Train Loss: 0.000145, Val Loss: 0.000131
+Epoch 15/100 - Train Loss: 0.000140, Val Loss: 0.000113
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000113)
+Epoch 16/100 - Train Loss: 0.000137, Val Loss: 0.000114
+Epoch 17/100 - Train Loss: 0.000135, Val Loss: 0.000108
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000108)
+Epoch 18/100 - Train Loss: 0.000132, Val Loss: 0.000105
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000105)
+Epoch 19/100 - Train Loss: 0.000130, Val Loss: 0.000102
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000102)
+Epoch 20/100 - Train Loss: 0.000127, Val Loss: 0.000099
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000099)
+Epoch 21/100 - Train Loss: 0.000126, Val Loss: 0.000104
+Epoch 22/100 - Train Loss: 0.000124, Val Loss: 0.000100
+Epoch 23/100 - Train Loss: 0.000122, Val Loss: 0.000098
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000098)
+Epoch 24/100 - Train Loss: 0.000121, Val Loss: 0.000096
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000096)
+Epoch 25/100 - Train Loss: 0.000118, Val Loss: 0.000094
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000094)
+Epoch 26/100 - Train Loss: 0.000117, Val Loss: 0.000093
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000093)
+Epoch 27/100 - Train Loss: 0.000116, Val Loss: 0.000090
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000090)
+Epoch 28/100 - Train Loss: 0.000114, Val Loss: 0.000088
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000088)
+Epoch 29/100 - Train Loss: 0.000113, Val Loss: 0.000088
+Epoch 30/100 - Train Loss: 0.000112, Val Loss: 0.000087
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000087)
+Epoch 31/100 - Train Loss: 0.000110, Val Loss: 0.000085
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000085)
+Epoch 32/100 - Train Loss: 0.000108, Val Loss: 0.000083
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000083)
+Epoch 33/100 - Train Loss: 0.000107, Val Loss: 0.000083
+Epoch 34/100 - Train Loss: 0.000106, Val Loss: 0.000085
+Epoch 35/100 - Train Loss: 0.000105, Val Loss: 0.000081
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000081)
+Epoch 36/100 - Train Loss: 0.000104, Val Loss: 0.000083
+Epoch 37/100 - Train Loss: 0.000103, Val Loss: 0.000078
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000078)
+Epoch 38/100 - Train Loss: 0.000102, Val Loss: 0.000079
+Epoch 39/100 - Train Loss: 0.000100, Val Loss: 0.000077
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000077)
+Epoch 40/100 - Train Loss: 0.000099, Val Loss: 0.000080
+Epoch 41/100 - Train Loss: 0.000098, Val Loss: 0.000075
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000075)
+Epoch 42/100 - Train Loss: 0.000098, Val Loss: 0.000075
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000075)
+Epoch 43/100 - Train Loss: 0.000099, Val Loss: 0.000076
+Epoch 44/100 - Train Loss: 0.000097, Val Loss: 0.000074
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000074)
+Epoch 45/100 - Train Loss: 0.000096, Val Loss: 0.000076
+Epoch 46/100 - Train Loss: 0.000096, Val Loss: 0.000073
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000073)
+Epoch 47/100 - Train Loss: 0.000095, Val Loss: 0.000072
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000072)
+Epoch 48/100 - Train Loss: 0.000093, Val Loss: 0.000074
+Epoch 49/100 - Train Loss: 0.000094, Val Loss: 0.000072
+Epoch 50/100 - Train Loss: 0.000092, Val Loss: 0.000070
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000070)
+Epoch 51/100 - Train Loss: 0.000092, Val Loss: 0.000071
+Epoch 52/100 - Train Loss: 0.000093, Val Loss: 0.000071
+Epoch 53/100 - Train Loss: 0.000091, Val Loss: 0.000071
+Epoch 54/100 - Train Loss: 0.000091, Val Loss: 0.000071
+Epoch 55/100 - Train Loss: 0.000090, Val Loss: 0.000071
+Epoch 56/100 - Train Loss: 0.000090, Val Loss: 0.000069
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000069)
+Epoch 57/100 - Train Loss: 0.000091, Val Loss: 0.000074
+Epoch 58/100 - Train Loss: 0.000090, Val Loss: 0.000068
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000068)
+Epoch 59/100 - Train Loss: 0.000098, Val Loss: 0.000068
+Epoch 60/100 - Train Loss: 0.000089, Val Loss: 0.000073
+Epoch 61/100 - Train Loss: 0.000089, Val Loss: 0.000069
+Epoch 62/100 - Train Loss: 0.000088, Val Loss: 0.000066
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000066)
+Epoch 63/100 - Train Loss: 0.000088, Val Loss: 0.000067
+Epoch 64/100 - Train Loss: 0.000087, Val Loss: 0.000066
+Epoch 65/100 - Train Loss: 0.000087, Val Loss: 0.000067
+Epoch 66/100 - Train Loss: 0.000086, Val Loss: 0.000065
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000065)
+Epoch 67/100 - Train Loss: 0.000086, Val Loss: 0.000067
+Epoch 68/100 - Train Loss: 0.000086, Val Loss: 0.000069
+Epoch 69/100 - Train Loss: 0.000086, Val Loss: 0.000069
+Epoch 70/100 - Train Loss: 0.000085, Val Loss: 0.000067
+Epoch 71/100 - Train Loss: 0.000086, Val Loss: 0.000067
+Epoch 72/100 - Train Loss: 0.000085, Val Loss: 0.000065
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000065)
+Epoch 73/100 - Train Loss: 0.000085, Val Loss: 0.000064
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000064)
+Epoch 74/100 - Train Loss: 0.000084, Val Loss: 0.000064
+Epoch 75/100 - Train Loss: 0.000085, Val Loss: 0.000063
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000063)
+Epoch 76/100 - Train Loss: 0.000084, Val Loss: 0.000063
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000063)
+Epoch 77/100 - Train Loss: 0.000084, Val Loss: 0.000064
+Epoch 78/100 - Train Loss: 0.000084, Val Loss: 0.000065
+Epoch 79/100 - Train Loss: 0.000085, Val Loss: 0.000064
+Epoch 80/100 - Train Loss: 0.000084, Val Loss: 0.000063
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000063)
+Epoch 81/100 - Train Loss: 0.000083, Val Loss: 0.000064
+Epoch 82/100 - Train Loss: 0.000083, Val Loss: 0.000065
+Epoch 83/100 - Train Loss: 0.000084, Val Loss: 0.000064
+Epoch 84/100 - Train Loss: 0.000083, Val Loss: 0.000063
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000063)
+Epoch 85/100 - Train Loss: 0.000084, Val Loss: 0.000065
+Epoch 86/100 - Train Loss: 0.000083, Val Loss: 0.000066
+Epoch 87/100 - Train Loss: 0.000083, Val Loss: 0.000063
+Epoch 88/100 - Train Loss: 0.000082, Val Loss: 0.000063
+Epoch 89/100 - Train Loss: 0.000082, Val Loss: 0.000063
+Epoch 90/100 - Train Loss: 0.000082, Val Loss: 0.000063
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000063)
+Epoch 91/100 - Train Loss: 0.000082, Val Loss: 0.000064
+Epoch 92/100 - Train Loss: 0.000082, Val Loss: 0.000064
+Epoch 93/100 - Train Loss: 0.000082, Val Loss: 0.000063
+Epoch 94/100 - Train Loss: 0.000082, Val Loss: 0.000064
+Epoch 95/100 - Train Loss: 0.000081, Val Loss: 0.000064
+Epoch 96/100 - Train Loss: 0.000081, Val Loss: 0.000061
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000061)
+Epoch 97/100 - Train Loss: 0.000081, Val Loss: 0.000062
+Epoch 98/100 - Train Loss: 0.000081, Val Loss: 0.000062
+Epoch 99/100 - Train Loss: 0.000082, Val Loss: 0.000063
+Epoch 100/100 - Train Loss: 0.000081, Val Loss: 0.000061
+  -> New best model saved to train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new_pytorch.pth (Val Loss: 0.000061)
+
+--- Step 7: Evaluating and Visualizing Results ---
+Loading best model for final evaluation...
+Traceback (most recent call last):
+  File "/homes/ckowalski/Water_competition/water_challenge/train_lstm_pytorch.py", line 242, in <module>
+    dummy_predictions[:, :NUM_TARGET_FEATURES] = predictions_scaled.reshape(-1, NUM_TARGET_FEATURES)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: could not broadcast input array from shape (2514000,19) into shape (167600,19)

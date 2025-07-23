@@ -1,0 +1,11 @@
+Process 0 of Job 156965 with the local id 0 using gpu id              +++0 (we may use gpu: 0 on servant-1.GPU.CIT-EC.NET)
+computing on Tesla P100-PCIE-16GB
+done
+0
+Starting data generation for Scenario 0...
+Scenario 0:   0%|          | 0/1 [00:00<?, ?it/s]Scenario 0: 100%|██████████| 1/1 [05:14<00:00, 314.65s/it]Scenario 0: 100%|██████████| 1/1 [05:14<00:00, 314.70s/it]
+
+Converting 864 data points to NumPy arrays for saving...
+Saving data for scenario 0 to train_data/parallel/trajectory_data_scenario_0.parquet...
+Finished scenario 0.
+Finished scenario 0.

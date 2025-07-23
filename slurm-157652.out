@@ -1,0 +1,23 @@
+Process 0 of Job 157652 with the local id 0 using gpu id              +++0 (we may use gpu: 0 on servant-4.GPU.CIT-EC.NET)
+computing on NVIDIA GeForce GTX 1080 Ti
+done
+wandb: Currently logged in as: christoph-kowalski to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.21.0
+wandb: Run data is saved locally in /homes/ckowalski/Water_competition/water_challenge/wandb/run-20250723_105937-am00iny0
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run royal-river-6
+wandb: ⭐️ View project at https://wandb.ai/christoph-kowalski/water-chlorine-control
+wandb: 🚀 View run at https://wandb.ai/christoph-kowalski/water-chlorine-control/runs/am00iny0
+Creating Training Environment...
+--- Wrapper (PID: 3607515) Initializing PyTorch Version ---
+Wrapper (PID: 3607515) loaded PyTorch model and scaler.
+Creating Evaluation Environment...
+--- Wrapper (PID: 3607515) Initializing PyTorch Version ---
+Wrapper (PID: 3607515) loaded PyTorch model and scaler.
+Using cpu device
+Wrapping the env with a `Monitor` wrapper
+Wrapping the env in a DummyVecEnv.
+--- Starting Training ---
+Time taken:  0.13292431831359863
+Logging to runs/am00iny0/PPO_1
+/var/spool/slurmd/job157652/slurm_script: line 26: 3607515 Segmentation fault      python train_enhanced_reinforcement_agent_with_w+b.py

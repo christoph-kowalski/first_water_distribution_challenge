@@ -16,15 +16,15 @@
 import os
 import sys
 import numpy as np
-import tensorflow as tf
-from tensorflow.keras.models import Sequential, load_model
-from tensorflow.keras.layers import LSTM, Dense, Dropout, Input
-from tensorflow.keras.callbacks import ModelCheckpoint, EarlyStopping
+#import tensorflow as tf
+#from tensorflow.keras.models import Sequential, load_model
+#from tensorflow.keras.layers import LSTM, Dense, Dropout, Input
+#from tensorflow.keras.callbacks import ModelCheckpoint, EarlyStopping
 import matplotlib.pyplot as plt
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import MinMaxScaler
 import joblib
-from tensorflow.keras.layers import Bidirectional
+#from tensorflow.keras.layers import Bidirectional
 print(f"TensorFlow Version: {tf.__version__}")
 
 # ==============================================================================

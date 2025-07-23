@@ -1,0 +1,29 @@
+Process 0 of Job 156961 with the local id 0 using gpu id              +++0 (we may use gpu: 0 on worker-2.GPU.CIT-EC.NET)
+computing on NVIDIA A40
+done
+7
+Starting data generation for Scenario 7...
+Scenario 7:   0%|          | 0/1 [00:00<?, ?it/s]Scenario 7: 100%|██████████| 1/1 [01:55<00:00, 115.80s/it]Scenario 7: 100%|██████████| 1/1 [01:55<00:00, 115.86s/it]
+
+Saving 864 data points from 1 successful episodes for scenario 7 to train_data/parallel/trajectory_data_scenario_7.parquet...
+Traceback (most recent call last):
+  File "/homes/ckowalski/Water_competition/water_challenge/run_data_creation_parallel.py", line 134, in <module>
+    generate_trajectories(args.scenario_id, NUM_EPISODES_PER_SCENARIO, file_path)
+  File "/homes/ckowalski/Water_competition/water_challenge/run_data_creation_parallel.py", line 122, in generate_trajectories
+    df.to_parquet(output_file, index=False)
+  File "/homes/ckowalski/miniconda3/lib/python3.12/site-packages/pandas/util/_decorators.py", line 333, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/homes/ckowalski/miniconda3/lib/python3.12/site-packages/pandas/core/frame.py", line 3113, in to_parquet
+    return to_parquet(
+           ^^^^^^^^^^^
+  File "/homes/ckowalski/miniconda3/lib/python3.12/site-packages/pandas/io/parquet.py", line 476, in to_parquet
+    impl = get_engine(engine)
+           ^^^^^^^^^^^^^^^^^^
+  File "/homes/ckowalski/miniconda3/lib/python3.12/site-packages/pandas/io/parquet.py", line 67, in get_engine
+    raise ImportError(
+ImportError: Unable to find a usable engine; tried using: 'pyarrow', 'fastparquet'.
+A suitable version of pyarrow or fastparquet is required for parquet support.
+Trying to import the above resulted in these errors:
+ - Missing optional dependency 'pyarrow'. pyarrow is required for parquet support. Use pip or conda to install pyarrow.
+ - Missing optional dependency 'fastparquet'. fastparquet is required for parquet support. Use pip or conda to install fastparquet.

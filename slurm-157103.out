@@ -1,0 +1,309 @@
+Process 0 of Job 157103 with the local id 0 using gpu id              +++0 (we may use gpu: 0 on servant-2.GPU.CIT-EC.NET)
+computing on Tesla P100-PCIE-16GB
+done
+2025-07-18 12:10:27.488734: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1752833427.711163  225344 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1752833427.771613  225344 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1752833428.168305  225344 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1752833428.168386  225344 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1752833428.168393  225344 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1752833428.168400  225344 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+2025-07-18 12:10:28.180706: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+I0000 00:00:1752833445.267986  225344 gpu_device.cc:2019] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 15513 MB memory:  -> device: 0, name: Tesla P100-PCIE-16GB, pci bus id: 0000:05:00.0, compute capability: 6.0
+TensorFlow Version: 2.19.0
+
+--- Step 1: Loading User-Provided Data ---
+Found 10 data file(s). Proceeding with training.
+Loading and restructuring data from 10 files...
+Shape of the restructured full dataset: (864000, 24)
+
+--- Step 2: Preprocessing Data ---
+Data scaled and scaler saved to 'train_data_100/data_scaler_episodic_l12_h15_big_net_new.gz'
+Creating sequences for 1000 episodes...
+Shape of X (input sequences): (838000, 12, 24)
+Shape of y (target values): (838000, 19)
+
+--- Step 3: Splitting Data into Training and Validation Sets ---
+X_train shape: (670400, 12, 24), y_train shape: (670400, 19)
+X_val shape: (167600, 12, 24),   y_val shape: (167600, 19)
+
+--- Step 4: Building the LSTM Model ---
+Model: "sequential"
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ lstm (LSTM)                     │ (None, 12, 256)        │       287,744 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dropout (Dropout)               │ (None, 12, 256)        │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ lstm_1 (LSTM)                   │ (None, 128)            │       197,120 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dropout_1 (Dropout)             │ (None, 128)            │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense (Dense)                   │ (None, 64)             │         8,256 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_1 (Dense)                 │ (None, 19)             │         1,235 │
+└─────────────────────────────────┴────────────────────────┴───────────────┘
+ Total params: 494,355 (1.89 MB)
+ Trainable params: 494,355 (1.89 MB)
+ Non-trainable params: 0 (0.00 B)
+I0000 00:00:1752833453.245123  225489 cuda_dnn.cc:529] Loaded cuDNN version 90501
+
+--- Step 5: Training the Model ---
+
+Epoch 1: val_loss improved from inf to 0.00039, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 2: val_loss improved from 0.00039 to 0.00031, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 3: val_loss improved from 0.00031 to 0.00026, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 4: val_loss improved from 0.00026 to 0.00022, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 5: val_loss improved from 0.00022 to 0.00021, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 6: val_loss improved from 0.00021 to 0.00019, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 7: val_loss improved from 0.00019 to 0.00018, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 8: val_loss improved from 0.00018 to 0.00017, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 9: val_loss improved from 0.00017 to 0.00014, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 10: val_loss improved from 0.00014 to 0.00013, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 11: val_loss improved from 0.00013 to 0.00012, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 12: val_loss improved from 0.00012 to 0.00010, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 13: val_loss improved from 0.00010 to 0.00009, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 14: val_loss improved from 0.00009 to 0.00008, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 15: val_loss improved from 0.00008 to 0.00007, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 16: val_loss improved from 0.00007 to 0.00007, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 17: val_loss improved from 0.00007 to 0.00006, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 18: val_loss improved from 0.00006 to 0.00006, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 19: val_loss improved from 0.00006 to 0.00005, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 20: val_loss improved from 0.00005 to 0.00005, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 21: val_loss did not improve from 0.00005
+
+Epoch 22: val_loss did not improve from 0.00005
+
+Epoch 23: val_loss improved from 0.00005 to 0.00005, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 24: val_loss improved from 0.00005 to 0.00005, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 25: val_loss did not improve from 0.00005
+
+Epoch 26: val_loss improved from 0.00005 to 0.00004, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 27: val_loss did not improve from 0.00004
+
+Epoch 28: val_loss did not improve from 0.00004
+
+Epoch 29: val_loss did not improve from 0.00004
+
+Epoch 30: val_loss improved from 0.00004 to 0.00004, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 31: val_loss did not improve from 0.00004
+
+Epoch 32: val_loss did not improve from 0.00004
+
+Epoch 33: val_loss did not improve from 0.00004
+
+Epoch 34: val_loss did not improve from 0.00004
+
+Epoch 35: val_loss did not improve from 0.00004
+
+Epoch 36: val_loss improved from 0.00004 to 0.00004, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 37: val_loss improved from 0.00004 to 0.00003, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 38: val_loss improved from 0.00003 to 0.00003, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 39: val_loss improved from 0.00003 to 0.00003, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 40: val_loss improved from 0.00003 to 0.00003, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 41: val_loss improved from 0.00003 to 0.00003, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 42: val_loss improved from 0.00003 to 0.00003, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 43: val_loss improved from 0.00003 to 0.00003, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 44: val_loss improved from 0.00003 to 0.00003, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 45: val_loss did not improve from 0.00003
+
+Epoch 46: val_loss improved from 0.00003 to 0.00003, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 47: val_loss did not improve from 0.00003
+
+Epoch 48: val_loss improved from 0.00003 to 0.00003, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 49: val_loss did not improve from 0.00003
+
+Epoch 50: val_loss did not improve from 0.00003
+
+Epoch 51: val_loss did not improve from 0.00003
+
+Epoch 52: val_loss improved from 0.00003 to 0.00003, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 53: val_loss improved from 0.00003 to 0.00003, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 54: val_loss did not improve from 0.00003
+
+Epoch 55: val_loss did not improve from 0.00003
+
+Epoch 56: val_loss did not improve from 0.00003
+
+Epoch 57: val_loss did not improve from 0.00003
+
+Epoch 58: val_loss did not improve from 0.00003
+
+Epoch 59: val_loss did not improve from 0.00003
+
+Epoch 60: val_loss did not improve from 0.00003
+
+Epoch 61: val_loss improved from 0.00003 to 0.00003, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 62: val_loss improved from 0.00003 to 0.00003, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 63: val_loss did not improve from 0.00003
+
+Epoch 64: val_loss did not improve from 0.00003
+
+Epoch 65: val_loss did not improve from 0.00003
+
+Epoch 66: val_loss did not improve from 0.00003
+
+Epoch 67: val_loss did not improve from 0.00003
+
+Epoch 68: val_loss did not improve from 0.00003
+
+Epoch 69: val_loss did not improve from 0.00003
+
+Epoch 70: val_loss improved from 0.00003 to 0.00003, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 71: val_loss did not improve from 0.00003
+
+Epoch 72: val_loss did not improve from 0.00003
+
+Epoch 73: val_loss improved from 0.00003 to 0.00003, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 74: val_loss did not improve from 0.00003
+
+Epoch 75: val_loss did not improve from 0.00003
+
+Epoch 76: val_loss did not improve from 0.00003
+
+Epoch 77: val_loss improved from 0.00003 to 0.00003, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 78: val_loss did not improve from 0.00003
+
+Epoch 79: val_loss did not improve from 0.00003
+
+Epoch 80: val_loss improved from 0.00003 to 0.00002, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 81: val_loss did not improve from 0.00002
+
+Epoch 82: val_loss did not improve from 0.00002
+
+Epoch 83: val_loss did not improve from 0.00002
+
+Epoch 84: val_loss did not improve from 0.00002
+
+Epoch 85: val_loss did not improve from 0.00002
+
+Epoch 86: val_loss did not improve from 0.00002
+
+Epoch 87: val_loss did not improve from 0.00002
+
+Epoch 88: val_loss did not improve from 0.00002
+
+Epoch 89: val_loss did not improve from 0.00002
+
+Epoch 90: val_loss improved from 0.00002 to 0.00002, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 91: val_loss did not improve from 0.00002
+
+Epoch 92: val_loss did not improve from 0.00002
+
+Epoch 93: val_loss did not improve from 0.00002
+
+Epoch 94: val_loss did not improve from 0.00002
+
+Epoch 95: val_loss did not improve from 0.00002
+
+Epoch 96: val_loss did not improve from 0.00002
+
+Epoch 97: val_loss did not improve from 0.00002
+
+Epoch 98: val_loss improved from 0.00002 to 0.00002, saving model to train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 99: val_loss did not improve from 0.00002
+
+Epoch 100: val_loss did not improve from 0.00002
+Restoring model weights from the end of the best epoch: 98.
+WARNING:absl:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+
+--- Step 6: Evaluating and Visualizing Results ---
+Loading best model for final evaluation...
+[1m   1/5238[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m21:51[0m 250ms/step[1m  19/5238[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m14s[0m 3ms/step    [1m  38/5238[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m14s[0m 3ms/step[1m  57/5238[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m14s[0m 3ms/step[1m  76/5238[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m14s[0m 3ms/step[1m  95/5238[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m14s[0m 3ms/step[1m 114/5238[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m14s[0m 3ms/step[1m 134/5238[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m13s[0m 3ms/step[1m 154/5238[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m13s[0m 3ms/step[1m 173/5238[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m13s[0m 3ms/step[1m 192/5238[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m13s[0m 3ms/step[1m 211/5238[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m13s[0m 3ms/step[1m 230/5238[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m13s[0m 3ms/step[1m 250/5238[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m13s[0m 3ms/step[1m 269/5238[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m13s[0m 3ms/step[1m 288/5238[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m13s[0m 3ms/step[1m 308/5238[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m13s[0m 3ms/step[1m 327/5238[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m13s[0m 3ms/step[1m 346/5238[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m13s[0m 3ms/step[1m 366/5238[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m13s[0m 3ms/step[1m 386/5238[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m13s[0m 3ms/step[1m 405/5238[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m12s[0m 3ms/step[1m 425/5238[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m12s[0m 3ms/step[1m 445/5238[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m12s[0m 3ms/step[1m 464/5238[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m12s[0m 3ms/step[1m 484/5238[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m12s[0m 3ms/step[1m 504/5238[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m12s[0m 3ms/step[1m 524/5238[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m12s[0m 3ms/step[1m 545/5238[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m12s[0m 3ms/step[1m 565/5238[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m12s[0m 3ms/step[1m 585/5238[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m12s[0m 3ms/step[1m 605/5238[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m12s[0m 3ms/step[1m 625/5238[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m12s[0m 3ms/step[1m 645/5238[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m12s[0m 3ms/step[1m 665/5238[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m12s[0m 3ms/step[1m 685/5238[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m11s[0m 3ms/step[1m 705/5238[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m11s[0m 3ms/step[1m 725/5238[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m11s[0m 3ms/step[1m 745/5238[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m11s[0m 3ms/step[1m 765/5238[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m11s[0m 3ms/step[1m 785/5238[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m11s[0m 3ms/step[1m 805/5238[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m11s[0m 3ms/step[1m 825/5238[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m11s[0m 3ms/step[1m 845/5238[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m11s[0m 3ms/step[1m 865/5238[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m11s[0m 3ms/step[1m 885/5238[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m11s[0m 3ms/step[1m 905/5238[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m11s[0m 3ms/step[1m 925/5238[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m11s[0m 3ms/step[1m 945/5238[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m11s[0m 3ms/step[1m 965/5238[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m11s[0m 3ms/step[1m 985/5238[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m11s[0m 3ms/step[1m1005/5238[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m10s[0m 3ms/step[1m1025/5238[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m10s[0m 3ms/step[1m1045/5238[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m10s[0m 3ms/step[1m1065/5238[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m10s[0m 3ms/step[1m1085/5238[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m10s[0m 3ms/step[1m1105/5238[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m10s[0m 3ms/step[1m1125/5238[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m10s[0m 3ms/step[1m1145/5238[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m10s[0m 3ms/step[1m1165/5238[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m10s[0m 3ms/step[1m1185/5238[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m10s[0m 3ms/step[1m1205/5238[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m10s[0m 3ms/step[1m1225/5238[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m10s[0m 3ms/step[1m1245/5238[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m10s[0m 3ms/step[1m1265/5238[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m10s[0m 3ms/step[1m1285/5238[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m10s[0m 3ms/step[1m1305/5238[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m10s[0m 3ms/step[1m1325/5238[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m10s[0m 3ms/step[1m1345/5238[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m10s[0m 3ms/step[1m1365/5238[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m10s[0m 3ms/step[1m1385/5238[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m9s[0m 3ms/step [1m1405/5238[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m9s[0m 3ms/step[1m1425/5238[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m9s[0m 3ms/step[1m1445/5238[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m9s[0m 3ms/step[1m1464/5238[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m9s[0m 3ms/step[1m1483/5238[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m9s[0m 3ms/step[1m1502/5238[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m9s[0m 3ms/step[1m1521/5238[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m9s[0m 3ms/step[1m1540/5238[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m9s[0m 3ms/step[1m1560/5238[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m9s[0m 3ms/step[1m1579/5238[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m9s[0m 3ms/step[1m1599/5238[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m9s[0m 3ms/step[1m1619/5238[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m9s[0m 3ms/step[1m1639/5238[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m9s[0m 3ms/step[1m1659/5238[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m9s[0m 3ms/step[1m1679/5238[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m9s[0m 3ms/step[1m1699/5238[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m9s[0m 3ms/step[1m1719/5238[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m9s[0m 3ms/step[1m1739/5238[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m9s[0m 3ms/step[1m1759/5238[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m8s[0m 3ms/step[1m1779/5238[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m8s[0m 3ms/step[1m1799/5238[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m8s[0m 3ms/step[1m1819/5238[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m8s[0m 3ms/step[1m1839/5238[0m [32m━━━━━━━[0m[37m━━━━━━━━━━━━━[0m [1m8s[0m 3ms/step[1m1859/5238[0m [32m━━━━━━━[0m[37m━━━━━━━━━━━━━[0m [1m8s[0m 3ms/step[1m1879/5238[0m [32m━━━━━━━[0m[37m━━━━━━━━━━━━━[0m [1m8s[0m 3ms/step[1m1899/5238[0m [32m━━━━━━━[0m[37m━━━━━━━━━━━━━[0m [1m8s[0m 3ms/step[1m1919/5238[0m [32m━━━━━━━[0m[37m━━━━━━━━━━━━━[0m [1m8s[0m 3ms/step[1m1939/5238[0m [32m━━━━━━━[0m[37m━━━━━━━━━━━━━[0m [1m8s[0m 3ms/step[1m1959/5238[0m [32m━━━━━━━[0m[37m━━━━━━━━━━━━━[0m [1m8s[0m 3ms/step[1m1979/5238[0m [32m━━━━━━━[0m[37m━━━━━━━━━━━━━[0m [1m8s[0m 3ms/step[1m1999/5238[0m [32m━━━━━━━[0m[37m━━━━━━━━━━━━━[0m [1m8s[0m 3ms/step[1m2019/5238[0m [32m━━━━━━━[0m[37m━━━━━━━━━━━━━[0m [1m8s[0m 3ms/step[1m2039/5238[0m [32m━━━━━━━[0m[37m━━━━━━━━━━━━━[0m [1m8s[0m 3ms/step[1m2059/5238[0m [32m━━━━━━━[0m[37m━━━━━━━━━━━━━[0m [1m8s[0m 3ms/step[1m2079/5238[0m [32m━━━━━━━[0m[37m━━━━━━━━━━━━━[0m [1m8s[0m 3ms/step[1m2099/5238[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m8s[0m 3ms/step[1m2119/5238[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m8s[0m 3ms/step[1m2139/5238[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m7s[0m 3ms/step[1m2159/5238[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m7s[0m 3ms/step[1m2179/5238[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m7s[0m 3ms/step[1m2199/5238[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m7s[0m 3ms/step[1m2219/5238[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m7s[0m 3ms/step[1m2239/5238[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m7s[0m 3ms/step[1m2259/5238[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m7s[0m 3ms/step[1m2280/5238[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m7s[0m 3ms/step[1m2301/5238[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m7s[0m 3ms/step[1m2321/5238[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m7s[0m 3ms/step[1m2341/5238[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m7s[0m 3ms/step[1m2361/5238[0m [32m━━━━━━━━━[0m[37m━━━━━━━━━━━[0m [1m7s[0m 3ms/step[1m2381/5238[0m [32m━━━━━━━━━[0m[37m━━━━━━━━━━━[0m [1m7s[0m 3ms/step[1m2402/5238[0m [32m━━━━━━━━━[0m[37m━━━━━━━━━━━[0m [1m7s[0m 3ms/step[1m2422/5238[0m [32m━━━━━━━━━[0m[37m━━━━━━━━━━━[0m [1m7s[0m 3ms/step[1m2442/5238[0m [32m━━━━━━━━━[0m[37m━━━━━━━━━━━[0m [1m7s[0m 3ms/step[1m2462/5238[0m [32m━━━━━━━━━[0m[37m━━━━━━━━━━━[0m [1m7s[0m 3ms/step[1m2482/5238[0m [32m━━━━━━━━━[0m[37m━━━━━━━━━━━[0m [1m7s[0m 3ms/step[1m2502/5238[0m [32m━━━━━━━━━[0m[37m━━━━━━━━━━━[0m [1m7s[0m 3ms/step[1m2522/5238[0m [32m━━━━━━━━━[0m[37m━━━━━━━━━━━[0m [1m6s[0m 3ms/step[1m2542/5238[0m [32m━━━━━━━━━[0m[37m━━━━━━━━━━━[0m [1m6s[0m 3ms/step[1m2562/5238[0m [32m━━━━━━━━━[0m[37m━━━━━━━━━━━[0m [1m6s[0m 3ms/step[1m2582/5238[0m [32m━━━━━━━━━[0m[37m━━━━━━━━━━━[0m [1m6s[0m 3ms/step[1m2602/5238[0m [32m━━━━━━━━━[0m[37m━━━━━━━━━━━[0m [1m6s[0m 3ms/step[1m2622/5238[0m [32m━━━━━━━━━━[0m[37m━━━━━━━━━━[0m [1m6s[0m 3ms/step[1m2642/5238[0m [32m━━━━━━━━━━[0m[37m━━━━━━━━━━[0m [1m6s[0m 3ms/step[1m2662/5238[0m [32m━━━━━━━━━━[0m[37m━━━━━━━━━━[0m [1m6s[0m 3ms/step[1m2682/5238[0m [32m━━━━━━━━━━[0m[37m━━━━━━━━━━[0m [1m6s[0m 3ms/step[1m2702/5238[0m [32m━━━━━━━━━━[0m[37m━━━━━━━━━━[0m [1m6s[0m 3ms/step[1m2722/5238[0m [32m━━━━━━━━━━[0m[37m━━━━━━━━━━[0m [1m6s[0m 3ms/step[1m2742/5238[0m [32m━━━━━━━━━━[0m[37m━━━━━━━━━━[0m [1m6s[0m 3ms/step[1m2762/5238[0m [32m━━━━━━━━━━[0m[37m━━━━━━━━━━[0m [1m6s[0m 3ms/step[1m2782/5238[0m [32m━━━━━━━━━━[0m[37m━━━━━━━━━━[0m [1m6s[0m 3ms/step[1m2802/5238[0m [32m━━━━━━━━━━[0m[37m━━━━━━━━━━[0m [1m6s[0m 3ms/step[1m2822/5238[0m [32m━━━━━━━━━━[0m[37m━━━━━━━━━━[0m [1m6s[0m 3ms/step[1m2842/5238[0m [32m━━━━━━━━━━[0m[37m━━━━━━━━━━[0m [1m6s[0m 3ms/step[1m2862/5238[0m [32m━━━━━━━━━━[0m[37m━━━━━━━━━━[0m [1m6s[0m 3ms/step[1m2882/5238[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m6s[0m 3ms/step[1m2902/5238[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m5s[0m 3ms/step[1m2922/5238[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m5s[0m 3ms/step[1m2942/5238[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m5s[0m 3ms/step[1m2962/5238[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m5s[0m 3ms/step[1m2982/5238[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m5s[0m 3ms/step[1m3002/5238[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m5s[0m 3ms/step[1m3022/5238[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m5s[0m 3ms/step[1m3042/5238[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m5s[0m 3ms/step[1m3062/5238[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m5s[0m 3ms/step[1m3082/5238[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m5s[0m 3ms/step[1m3102/5238[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m5s[0m 3ms/step[1m3122/5238[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m5s[0m 3ms/step[1m3142/5238[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m5s[0m 3ms/step[1m3162/5238[0m [32m━━━━━━━━━━━━[0m[37m━━━━━━━━[0m [1m5s[0m 3ms/step[1m3182/5238[0m [32m━━━━━━━━━━━━[0m[37m━━━━━━━━[0m [1m5s[0m 3ms/step[1m3202/5238[0m [32m━━━━━━━━━━━━[0m[37m━━━━━━━━[0m [1m5s[0m 3ms/step[1m3222/5238[0m [32m━━━━━━━━━━━━[0m[37m━━━━━━━━[0m [1m5s[0m 3ms/step[1m3242/5238[0m [32m━━━━━━━━━━━━[0m[37m━━━━━━━━[0m [1m5s[0m 3ms/step[1m3262/5238[0m [32m━━━━━━━━━━━━[0m[37m━━━━━━━━[0m [1m5s[0m 3ms/step[1m3282/5238[0m [32m━━━━━━━━━━━━[0m[37m━━━━━━━━[0m [1m5s[0m 3ms/step[1m3302/5238[0m [32m━━━━━━━━━━━━[0m[37m━━━━━━━━[0m [1m4s[0m 3ms/step[1m3322/5238[0m [32m━━━━━━━━━━━━[0m[37m━━━━━━━━[0m [1m4s[0m 3ms/step[1m3341/5238[0m [32m━━━━━━━━━━━━[0m[37m━━━━━━━━[0m [1m4s[0m 3ms/step[1m3361/5238[0m [32m━━━━━━━━━━━━[0m[37m━━━━━━━━[0m [1m4s[0m 3ms/step[1m3381/5238[0m [32m━━━━━━━━━━━━[0m[37m━━━━━━━━[0m [1m4s[0m 3ms/step[1m3401/5238[0m [32m━━━━━━━━━━━━[0m[37m━━━━━━━━[0m [1m4s[0m 3ms/step[1m3421/5238[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m4s[0m 3ms/step[1m3441/5238[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m4s[0m 3ms/step[1m3461/5238[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m4s[0m 3ms/step[1m3481/5238[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m4s[0m 3ms/step[1m3501/5238[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m4s[0m 3ms/step[1m3521/5238[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m4s[0m 3ms/step[1m3541/5238[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m4s[0m 3ms/step[1m3561/5238[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m4s[0m 3ms/step[1m3581/5238[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m4s[0m 3ms/step[1m3601/5238[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m4s[0m 3ms/step[1m3621/5238[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m4s[0m 3ms/step[1m3641/5238[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m4s[0m 3ms/step[1m3661/5238[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m4s[0m 3ms/step[1m3681/5238[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m3s[0m 3ms/step[1m3701/5238[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m3s[0m 3ms/step[1m3721/5238[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m3s[0m 3ms/step[1m3741/5238[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m3s[0m 3ms/step[1m3761/5238[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m3s[0m 3ms/step[1m3781/5238[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m3s[0m 3ms/step[1m3801/5238[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m3s[0m 3ms/step[1m3821/5238[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m3s[0m 3ms/step[1m3841/5238[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m3s[0m 3ms/step[1m3861/5238[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m3s[0m 3ms/step[1m3881/5238[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m3s[0m 3ms/step[1m3901/5238[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m3s[0m 3ms/step[1m3921/5238[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m3s[0m 3ms/step[1m3941/5238[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m3s[0m 3ms/step[1m3961/5238[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m3s[0m 3ms/step[1m3981/5238[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m3s[0m 3ms/step[1m4001/5238[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m3s[0m 3ms/step[1m4021/5238[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m3s[0m 3ms/step[1m4041/5238[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m3s[0m 3ms/step[1m4061/5238[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m3s[0m 3ms/step[1m4081/5238[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m2s[0m 3ms/step[1m4101/5238[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m2s[0m 3ms/step[1m4121/5238[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m2s[0m 3ms/step[1m4141/5238[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m2s[0m 3ms/step[1m4161/5238[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m2s[0m 3ms/step[1m4181/5238[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m2s[0m 3ms/step[1m4201/5238[0m [32m━━━━━━━━━━━━━━━━[0m[37m━━━━[0m [1m2s[0m 3ms/step[1m4221/5238[0m [32m━━━━━━━━━━━━━━━━[0m[37m━━━━[0m [1m2s[0m 3ms/step[1m4241/5238[0m [32m━━━━━━━━━━━━━━━━[0m[37m━━━━[0m [1m2s[0m 3ms/step[1m4261/5238[0m [32m━━━━━━━━━━━━━━━━[0m[37m━━━━[0m [1m2s[0m 3ms/step[1m4281/5238[0m [32m━━━━━━━━━━━━━━━━[0m[37m━━━━[0m [1m2s[0m 3ms/step[1m4301/5238[0m [32m━━━━━━━━━━━━━━━━[0m[37m━━━━[0m [1m2s[0m 3ms/step[1m4321/5238[0m [32m━━━━━━━━━━━━━━━━[0m[37m━━━━[0m [1m2s[0m 3ms/step[1m4341/5238[0m [32m━━━━━━━━━━━━━━━━[0m[37m━━━━[0m [1m2s[0m 3ms/step[1m4361/5238[0m [32m━━━━━━━━━━━━━━━━[0m[37m━━━━[0m [1m2s[0m 3ms/step[1m4381/5238[0m [32m━━━━━━━━━━━━━━━━[0m[37m━━━━[0m [1m2s[0m 3ms/step[1m4401/5238[0m [32m━━━━━━━━━━━━━━━━[0m[37m━━━━[0m [1m2s[0m 3ms/step[1m4421/5238[0m [32m━━━━━━━━━━━━━━━━[0m[37m━━━━[0m [1m2s[0m 3ms/step[1m4441/5238[0m [32m━━━━━━━━━━━━━━━━[0m[37m━━━━[0m [1m2s[0m 3ms/step[1m4461/5238[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m1s[0m 3ms/step[1m4481/5238[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m1s[0m 3ms/step[1m4501/5238[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m1s[0m 3ms/step[1m4521/5238[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m1s[0m 3ms/step[1m4541/5238[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m1s[0m 3ms/step[1m4561/5238[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m1s[0m 3ms/step[1m4581/5238[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m1s[0m 3ms/step[1m4601/5238[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m1s[0m 3ms/step[1m4621/5238[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m1s[0m 3ms/step[1m4641/5238[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m1s[0m 3ms/step[1m4661/5238[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m1s[0m 3ms/step[1m4681/5238[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m1s[0m 3ms/step[1m4701/5238[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m1s[0m 3ms/step[1m4721/5238[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m1s[0m 3ms/step[1m4741/5238[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m1s[0m 3ms/step[1m4761/5238[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m1s[0m 3ms/step[1m4781/5238[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m1s[0m 3ms/step[1m4801/5238[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m1s[0m 3ms/step[1m4821/5238[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m1s[0m 3ms/step[1m4841/5238[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m1s[0m 3ms/step[1m4861/5238[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m0s[0m 3ms/step[1m4882/5238[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m0s[0m 3ms/step[1m4902/5238[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m0s[0m 3ms/step[1m4922/5238[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m0s[0m 3ms/step[1m4942/5238[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m0s[0m 3ms/step[1m4962/5238[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m0s[0m 3ms/step[1m4982/5238[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 3ms/step[1m5002/5238[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 3ms/step[1m5022/5238[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 3ms/step[1m5042/5238[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 3ms/step[1m5062/5238[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 3ms/step[1m5082/5238[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 3ms/step[1m5102/5238[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 3ms/step[1m5122/5238[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 3ms/step[1m5142/5238[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 3ms/step[1m5162/5238[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 3ms/step[1m5182/5238[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 3ms/step[1m5202/5238[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 3ms/step[1m5222/5238[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 3ms/step[1m5238/5238[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 3ms/step[1m5238/5238[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m14s[0m 3ms/step
+
+Training process complete.
+Best model saved to 'train_data_100/chlorine_predictor_episodic_best_l12_h15_big_net_new.h5'
+Scaler saved to 'train_data_100/data_scaler_episodic_l12_h15_big_net_new.gz'

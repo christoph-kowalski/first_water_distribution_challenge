@@ -1,0 +1,31 @@
+Process 0 of Job 157489 with the local id 0 using gpu id              +++0 (we may use gpu: 0 on servant-4.GPU.CIT-EC.NET)
+computing on NVIDIA GeForce GTX 1080 Ti
+done
+2025-07-22 09:15:00.363001: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1753168500.410309  325137 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1753168500.424871  325137 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1753168500.463453  325137 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1753168500.463516  325137 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1753168500.463524  325137 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1753168500.463531  325137 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+2025-07-22 09:15:00.474747: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+I0000 00:00:1753168507.710236  325137 gpu_device.cc:2019] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 10525 MB memory:  -> device: 0, name: NVIDIA GeForce GTX 1080 Ti, pci bus id: 0000:04:00.0, compute capability: 6.1
+WARNING:absl:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+I0000 00:00:1753168619.470716  325236 cuda_dnn.cc:529] Loaded cuDNN version 90501
+Training RecurrentPPO with Enriched State
+--- Initializing EnrichedStateWrapper ---
+World model and scaler loaded successfully.
+Enriched observation space shape: (304,)
+Using cpu device
+Wrapping the env with a `Monitor` wrapper
+Wrapping the env in a DummyVecEnv.
+----------------------------
+| time/              |     |
+|    fps             | 0   |
+|    iterations      | 1   |
+|    time_elapsed    | 147 |
+|    total_timesteps | 128 |
+----------------------------
+/var/spool/slurmd/job157489/slurm_script: line 26: 325137 Segmentation fault      python train_enhanced_reinforcement_agent.py

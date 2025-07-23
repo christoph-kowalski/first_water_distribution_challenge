@@ -1,0 +1,49 @@
+Process 0 of Job 157134 with the local id 0 using gpu id              +++0 (we may use gpu: 0 on worker-1.GPU.CIT-EC.NET)
+computing on NVIDIA A40
+done
+2025-07-18 12:57:40.961723: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1752836260.979928 2036926 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1752836260.985592 2036926 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1752836261.003750 2036926 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1752836261.003774 2036926 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1752836261.003780 2036926 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1752836261.003785 2036926 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+2025-07-18 12:57:41.009262: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+I0000 00:00:1752836264.950157 2036926 gpu_device.cc:2019] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 43713 MB memory:  -> device: 0, name: NVIDIA A40, pci bus id: 0000:07:00.0, compute capability: 8.6
+WARNING:absl:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+I0000 00:00:1752836311.306427 2037025 cuda_dnn.cc:529] Loaded cuDNN version 90501
+Training PPO (MlpPolicy) with Enriched State
+--- Initializing EnrichedStateWrapper ---
+World model and scaler loaded successfully.
+Enriched observation space shape: (304,)
+Using cpu device
+Wrapping the env with a `Monitor` wrapper
+Wrapping the env in a DummyVecEnv.
+[[ 4.2993188e-02  9.5294440e-01  9.3587511e-04  2.6977923e-02
+   2.8789567e-02  3.1290729e-02  1.0928163e-02  6.9660218e-03
+   2.2468967e-03  4.5563448e-03 -4.6256650e-04 -5.8371917e-04
+   6.7625508e-05 -6.0345186e-04  1.6594538e-04  1.0102938e-03
+   1.1134236e-03  2.7291779e-03  1.8630675e-03]]
+Traceback (most recent call last):
+  File "/homes/ckowalski/Water_competition/water_challenge/train_enhanced_reinforcement_agent.py", line 54, in <module>
+    model.learn(total_timesteps=10_000_000)
+  File "/homes/ckowalski/miniconda3/lib/python3.12/site-packages/stable_baselines3/ppo/ppo.py", line 311, in learn
+    return super().learn(
+           ^^^^^^^^^^^^^^
+  File "/homes/ckowalski/miniconda3/lib/python3.12/site-packages/stable_baselines3/common/on_policy_algorithm.py", line 324, in learn
+    continue_training = self.collect_rollouts(self.env, callback, self.rollout_buffer, n_rollout_steps=self.n_steps)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/homes/ckowalski/miniconda3/lib/python3.12/site-packages/stable_baselines3/common/on_policy_algorithm.py", line 218, in collect_rollouts
+    new_obs, rewards, dones, infos = env.step(clipped_actions)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/homes/ckowalski/miniconda3/lib/python3.12/site-packages/stable_baselines3/common/vec_env/base_vec_env.py", line 222, in step
+    return self.step_wait()
+           ^^^^^^^^^^^^^^^^
+  File "/homes/ckowalski/miniconda3/lib/python3.12/site-packages/stable_baselines3/common/vec_env/dummy_vec_env.py", line 72, in step_wait
+    self._save_obs(env_idx, obs)
+  File "/homes/ckowalski/miniconda3/lib/python3.12/site-packages/stable_baselines3/common/vec_env/dummy_vec_env.py", line 109, in _save_obs
+    self.buf_obs[key][env_idx] = obs
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+ValueError: could not broadcast input array from shape (38,) into shape (304,)

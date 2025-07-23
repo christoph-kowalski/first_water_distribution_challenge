@@ -1,0 +1,51 @@
+Process 0 of Job 156902 with the local id 0 using gpu id              +++0 (we may use gpu: 0 on servant-1.GPU.CIT-EC.NET)
+computing on Tesla P100-PCIE-16GB
+done
+Starting data generation for 1 episodes...
+Scenario simulation for scenarios with id:  0
+Generating Episodes:   0%|          | 0/1 [00:00<?, ?it/s]Generating Episodes: 100%|██████████| 1/1 [04:37<00:00, 277.93s/it]Generating Episodes: 100%|██████████| 1/1 [04:37<00:00, 277.95s/it]
+Scenario simulation for scenarios with id:  1
+Generating Episodes:   0%|          | 0/1 [00:00<?, ?it/s]Generating Episodes: 100%|██████████| 1/1 [03:51<00:00, 231.19s/it]Generating Episodes: 100%|██████████| 1/1 [03:51<00:00, 231.24s/it]
+An error occurred
+Scenario simulation for scenarios with id:  2
+Generating Episodes:   0%|          | 0/1 [00:00<?, ?it/s]Generating Episodes: 100%|██████████| 1/1 [04:06<00:00, 246.32s/it]Generating Episodes: 100%|██████████| 1/1 [04:06<00:00, 246.36s/it]
+An error occurred
+Scenario simulation for scenarios with id:  3
+Generating Episodes:   0%|          | 0/1 [00:00<?, ?it/s]Generating Episodes: 100%|██████████| 1/1 [05:28<00:00, 328.57s/it]Generating Episodes: 100%|██████████| 1/1 [05:28<00:00, 328.58s/it]
+Scenario simulation for scenarios with id:  4
+Generating Episodes:   0%|          | 0/1 [00:00<?, ?it/s]Generating Episodes: 100%|██████████| 1/1 [04:43<00:00, 283.72s/it]Generating Episodes: 100%|██████████| 1/1 [04:43<00:00, 283.72s/it]
+Scenario simulation for scenarios with id:  5
+Generating Episodes:   0%|          | 0/1 [00:00<?, ?it/s]Generating Episodes: 100%|██████████| 1/1 [05:16<00:00, 316.22s/it]Generating Episodes: 100%|██████████| 1/1 [05:16<00:00, 316.23s/it]
+Scenario simulation for scenarios with id:  6
+Generating Episodes:   0%|          | 0/1 [00:00<?, ?it/s]Generating Episodes: 100%|██████████| 1/1 [04:36<00:00, 276.86s/it]Generating Episodes: 100%|██████████| 1/1 [04:36<00:00, 276.89s/it]
+Scenario simulation for scenarios with id:  7
+Generating Episodes:   0%|          | 0/1 [00:00<?, ?it/s]Generating Episodes: 100%|██████████| 1/1 [05:08<00:00, 308.78s/it]Generating Episodes: 100%|██████████| 1/1 [05:08<00:00, 308.78s/it]
+Scenario simulation for scenarios with id:  8
+Generating Episodes:   0%|          | 0/1 [00:00<?, ?it/s]Generating Episodes: 100%|██████████| 1/1 [03:54<00:00, 234.76s/it]Generating Episodes: 100%|██████████| 1/1 [03:54<00:00, 234.77s/it]
+An error occurred
+Scenario simulation for scenarios with id:  9
+Generating Episodes:   0%|          | 0/1 [00:00<?, ?it/s]Generating Episodes: 100%|██████████| 1/1 [03:41<00:00, 221.82s/it]Generating Episodes: 100%|██████████| 1/1 [03:41<00:00, 221.86s/it]
+An error occurred
+
+Saving 7596 total data points to training_data/water_network_trajectories.parquet...
+Traceback (most recent call last):
+  File "/homes/ckowalski/Water_competition/water_challenge/create_training_data.py", line 120, in <module>
+    generate_trajectories(NUM_EPISODES_PER_SCENARIO, file_path)
+  File "/homes/ckowalski/Water_competition/water_challenge/create_training_data.py", line 106, in generate_trajectories
+    df.to_parquet(output_path, index=False)
+  File "/homes/ckowalski/miniconda3/lib/python3.12/site-packages/pandas/util/_decorators.py", line 333, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/homes/ckowalski/miniconda3/lib/python3.12/site-packages/pandas/core/frame.py", line 3113, in to_parquet
+    return to_parquet(
+           ^^^^^^^^^^^
+  File "/homes/ckowalski/miniconda3/lib/python3.12/site-packages/pandas/io/parquet.py", line 476, in to_parquet
+    impl = get_engine(engine)
+           ^^^^^^^^^^^^^^^^^^
+  File "/homes/ckowalski/miniconda3/lib/python3.12/site-packages/pandas/io/parquet.py", line 67, in get_engine
+    raise ImportError(
+ImportError: Unable to find a usable engine; tried using: 'pyarrow', 'fastparquet'.
+A suitable version of pyarrow or fastparquet is required for parquet support.
+Trying to import the above resulted in these errors:
+ - Missing optional dependency 'pyarrow'. pyarrow is required for parquet support. Use pip or conda to install pyarrow.
+ - Missing optional dependency 'fastparquet'. fastparquet is required for parquet support. Use pip or conda to install fastparquet.

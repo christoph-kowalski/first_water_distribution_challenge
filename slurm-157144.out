@@ -1,0 +1,7 @@
+Process 0 of Job 157144 with the local id 0 using gpu id              +++0 (we may use gpu: 0 on worker-1.GPU.CIT-EC.NET)
+computing on NVIDIA A40
+done
+  File "/homes/ckowalski/Water_competition/water_challenge/train_lstm_2.py", line 188
+    Dense(units=HORIZON * NUM_TARGET_FEATURES) # Output predicts only obs
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: invalid syntax. Perhaps you forgot a comma?

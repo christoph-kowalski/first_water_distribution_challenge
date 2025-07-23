@@ -1,0 +1,7 @@
+Process 0 of Job 157603 with the local id 0 using gpu id              +++0 (we may use gpu: 0 on worker-2.GPU.CIT-EC.NET)
+computing on NVIDIA A40
+done
+  File "/homes/ckowalski/Water_competition/water_challenge/train_enhanced_reinforcement_agent_with_w+b_parallelization.py", line 56
+    wrapper_kwargs=dict(model_path=WORLD_MODEL_PATH, scaler_path=SCALER_PATH)
+                                                                             ^
+IndentationError: unindent does not match any outer indentation level

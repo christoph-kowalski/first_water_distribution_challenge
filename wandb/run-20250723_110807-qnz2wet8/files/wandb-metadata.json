@@ -1,0 +1,76 @@
+{
+  "os":  "Linux-6.8.0-59-generic-x86_64-with-glibc2.35",
+  "python":  "CPython 3.12.2",
+  "startedAt":  "2025-07-23T09:08:07.476805Z",
+  "program":  "/homes/ckowalski/Water_competition/water_challenge/train_enhanced_reinforcement_agent_with_w+b.py",
+  "codePath":  "train_enhanced_reinforcement_agent_with_w+b.py",
+  "codePathLocal":  "train_enhanced_reinforcement_agent_with_w+b.py",
+  "git":  {
+    "remote":  "https://gitlab.ub.uni-bielefeld.de/ckowalski/water_challenge.git",
+    "commit":  "5ca4a12bd5247b964034cdb0a9900bce9faa86e0"
+  },
+  "email":  "christoph.kowalski@uni-bielefeld.de",
+  "root":  "/homes/ckowalski/Water_competition/water_challenge",
+  "host":  "servant-4.GPU.CIT-EC.NET",
+  "executable":  "/homes/ckowalski/miniconda3/bin/python",
+  "cpu_count":  40,
+  "cpu_count_logical":  40,
+  "gpu":  "NVIDIA GeForce GTX 1080 Ti",
+  "gpu_count":  1,
+  "disk":  {
+    "/":  {
+      "total":  "105724903424",
+      "used":  "47521714176"
+    }
+  },
+  "memory":  {
+    "total":  "116029136896"
+  },
+  "gpu_nvidia":  [
+    {
+      "name":  "NVIDIA GeForce GTX 1080 Ti",
+      "memoryTotal":  "11811160064",
+      "cudaCores":  3584,
+      "architecture":  "Pascal",
+      "uuid":  "GPU-0ec0225c-6d5b-4b92-7a73-d50074e3b0d7"
+    }
+  ],
+  "cudaVersion":  "12.4",
+  "slurm":  {
+    "cluster_name":  "gpuv2",
+    "conf":  "/etc/slurm/slurm.conf",
+    "cpus_on_node":  "16",
+    "cpus_per_task":  "16",
+    "gpus_on_node":  "1",
+    "gtids":  "0",
+    "job_account":  "study",
+    "job_cpus_per_node":  "16",
+    "job_gid":  "12000",
+    "job_gpus":  "0",
+    "job_id":  "157654",
+    "job_name":  "run_training.sh",
+    "job_nodelist":  "servant-4",
+    "job_num_nodes":  "1",
+    "job_partition":  "study",
+    "job_qos":  "normal",
+    "job_uid":  "29266",
+    "job_user":  "ckowalski",
+    "jobid":  "157654",
+    "localid":  "0",
+    "mem_per_node":  "25000",
+    "nnodes":  "1",
+    "node_aliases":  "(null)",
+    "nodeid":  "0",
+    "nodelist":  "servant-4",
+    "prio_process":  "0",
+    "procid":  "0",
+    "submit_dir":  "/homes/ckowalski/Water_competition/water_challenge",
+    "submit_host":  "login-1.GPU.CIT-EC.NET",
+    "task_pid":  "3611514",
+    "tasks_per_node":  "1",
+    "topology_addr":  "servant-4",
+    "topology_addr_pattern":  "node",
+    "working_cluster":  "gpuv2:controller-1.GPU.CIT-EC.NET:6817:9472:109"
+  },
+  "writerId":  "ttpelbwbxta0rfywp83x5koehgs34032"
+}

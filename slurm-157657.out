@@ -1,0 +1,22 @@
+Process 0 of Job 157657 with the local id 0 using gpu id              +++0 (we may use gpu: 0 on servant-4.GPU.CIT-EC.NET)
+computing on NVIDIA GeForce GTX 1080 Ti
+done
+wandb: Currently logged in as: christoph-kowalski to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.21.0
+wandb: Run data is saved locally in /homes/ckowalski/Water_competition/water_challenge/wandb/run-20250723_111407-n5on16tv
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run happy-bush-10
+wandb: ⭐️ View project at https://wandb.ai/christoph-kowalski/water-chlorine-control
+wandb: 🚀 View run at https://wandb.ai/christoph-kowalski/water-chlorine-control/runs/n5on16tv
+/homes/ckowalski/miniconda3/lib/python3.12/site-packages/stable_baselines3/common/on_policy_algorithm.py:150: UserWarning: You are trying to run PPO on the GPU, but it is primarily intended to run on the CPU when not using a CNN policy (you are using ActorCriticPolicy which should be a MlpPolicy). See https://github.com/DLR-RM/stable-baselines3/issues/1245 for more info. You can pass `device='cpu'` or `export CUDA_VISIBLE_DEVICES=` to force using the CPU.Note: The model will train, but the GPU utilization will be poor and the training might take longer than on CPU.
+  warnings.warn(
+Creating Training Environment...
+--- Wrapper (PID: 3615442) Initializing PyTorch Version ---
+Wrapper (PID: 3615442) loaded PyTorch model and scaler.
+Using cuda device
+Wrapping the env with a `Monitor` wrapper
+Wrapping the env in a DummyVecEnv.
+--- Starting Training ---
+Time taken:  0.011688232421875
+Logging to runs/n5on16tv/PPO_1
+/var/spool/slurmd/job157657/slurm_script: line 26: 3615442 Segmentation fault      python train_enhanced_reinforcement_agent_with_w+b.py

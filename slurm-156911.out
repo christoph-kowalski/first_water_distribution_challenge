@@ -1,0 +1,88 @@
+Process 0 of Job 156911 with the local id 0 using gpu id              +++0 (we may use gpu: 0 on worker-1.GPU.CIT-EC.NET)
+computing on NVIDIA A40
+done
+Starting job 156911 on worker-1.GPU.CIT-EC.NET
+usage: run_data_creation_parallel.py [-h] --scenario_id SCENARIO_ID
+run_data_creation_parallel.py: error: the following arguments are required: --scenario_id
+srun: error: worker-1: task 0: Exited with exit code 2
+srun: Job 156911 step creation temporarily disabled, retrying (Requested nodes are busy)
+srun: Job 156911 step creation temporarily disabled, retrying (Requested nodes are busy)
+srun: Step created for job 156911
+srun: Job 156911 step creation temporarily disabled, retrying (Requested nodes are busy)
+srun: Job 156911 step creation temporarily disabled, retrying (Requested nodes are busy)
+srun: Job 156911 step creation temporarily disabled, retrying (Requested nodes are busy)
+srun: Job 156911 step creation temporarily disabled, retrying (Requested nodes are busy)
+srun: Job 156911 step creation temporarily disabled, retrying (Requested nodes are busy)
+srun: Job 156911 step creation temporarily disabled, retrying (Requested nodes are busy)
+usage: run_data_creation_parallel.py [-h] --scenario_id SCENARIO_ID
+run_data_creation_parallel.py: error: the following arguments are required: --scenario_id
+srun: error: worker-1: task 0: Exited with exit code 2
+srun: Job 156911 step creation temporarily disabled, retrying (Requested nodes are busy)
+srun: Job 156911 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 156911 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 156911 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 156911 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 156911 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 156911 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 156911 step creation still disabled, retrying (Requested nodes are busy)
+srun: Step created for job 156911
+usage: run_data_creation_parallel.py [-h] --scenario_id SCENARIO_ID
+run_data_creation_parallel.py: error: the following arguments are required: --scenario_id
+srun: error: worker-1: task 0: Exited with exit code 2
+srun: Job 156911 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 156911 step creation still disabled, retrying (Requested nodes are busy)
+srun: Step created for job 156911
+srun: Job 156911 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 156911 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 156911 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 156911 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 156911 step creation still disabled, retrying (Requested nodes are busy)
+usage: run_data_creation_parallel.py [-h] --scenario_id SCENARIO_ID
+run_data_creation_parallel.py: error: the following arguments are required: --scenario_id
+srun: error: worker-1: task 0: Exited with exit code 2
+srun: Job 156911 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 156911 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 156911 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 156911 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 156911 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 156911 step creation still disabled, retrying (Requested nodes are busy)
+srun: Step created for job 156911
+usage: run_data_creation_parallel.py [-h] --scenario_id SCENARIO_ID
+run_data_creation_parallel.py: error: the following arguments are required: --scenario_id
+srun: error: worker-1: task 0: Exited with exit code 2
+srun: Job 156911 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 156911 step creation still disabled, retrying (Requested nodes are busy)
+srun: Step created for job 156911
+srun: Job 156911 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 156911 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 156911 step creation still disabled, retrying (Requested nodes are busy)
+usage: run_data_creation_parallel.py [-h] --scenario_id SCENARIO_ID
+run_data_creation_parallel.py: error: the following arguments are required: --scenario_id
+srun: error: worker-1: task 0: Exited with exit code 2
+srun: Job 156911 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 156911 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 156911 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 156911 step creation still disabled, retrying (Requested nodes are busy)
+srun: Step created for job 156911
+usage: run_data_creation_parallel.py [-h] --scenario_id SCENARIO_ID
+run_data_creation_parallel.py: error: the following arguments are required: --scenario_id
+srun: error: worker-1: task 0: Exited with exit code 2
+srun: Job 156911 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 156911 step creation still disabled, retrying (Requested nodes are busy)
+srun: Step created for job 156911
+srun: Job 156911 step creation still disabled, retrying (Requested nodes are busy)
+usage: run_data_creation_parallel.py [-h] --scenario_id SCENARIO_ID
+run_data_creation_parallel.py: error: the following arguments are required: --scenario_id
+srun: error: worker-1: task 0: Exited with exit code 2
+srun: Job 156911 step creation still disabled, retrying (Requested nodes are busy)
+srun: Job 156911 step creation still disabled, retrying (Requested nodes are busy)
+srun: Step created for job 156911
+usage: run_data_creation_parallel.py [-h] --scenario_id SCENARIO_ID
+run_data_creation_parallel.py: error: the following arguments are required: --scenario_id
+srun: error: worker-1: task 0: Exited with exit code 2
+srun: Job 156911 step creation still disabled, retrying (Requested nodes are busy)
+srun: Step created for job 156911
+usage: run_data_creation_parallel.py [-h] --scenario_id SCENARIO_ID
+run_data_creation_parallel.py: error: the following arguments are required: --scenario_id
+srun: error: worker-1: task 0: Exited with exit code 2
+All tasks finished

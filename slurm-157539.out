@@ -1,0 +1,86 @@
+Process 0 of Job 157539 with the local id 0 using gpu id              +++0 (we may use gpu: 0 on servant-2.GPU.CIT-EC.NET)
+computing on Tesla P100-PCIE-16GB
+done
+2025-07-22 15:37:33.103797: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1753191453.149404 2899489 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1753191453.163855 2899489 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1753191453.202405 2899489 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1753191453.202446 2899489 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1753191453.202453 2899489 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1753191453.202459 2899489 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+2025-07-22 15:37:33.213555: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+wandb: Currently logged in as: christoph-kowalski to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.21.0
+wandb: Run data is saved locally in /homes/ckowalski/Water_competition/water_challenge/wandb/run-20250722_153738-jvn677e4
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run peachy-resonance-1
+wandb: ⭐️ View project at https://wandb.ai/christoph-kowalski/water-chlorine-control-speed-test
+wandb: 🚀 View run at https://wandb.ai/christoph-kowalski/water-chlorine-control-speed-test/runs/jvn677e4
+I0000 00:00:1753191461.571574 2899489 gpu_device.cc:2019] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 15513 MB memory:  -> device: 0, name: Tesla P100-PCIE-16GB, pci bus id: 0000:05:00.0, compute capability: 6.0
+WARNING:absl:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:absl:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:absl:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:absl:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:absl:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:absl:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:absl:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:absl:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:absl:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+--- Initializing EnrichedStateWrapper (Engineered Features Version) ---
+World model and scaler loaded successfully.
+Original observation space shape: (19,)
+Engineered features added: 39
+Enriched observation space shape: (58,)
+--- Initializing EnrichedStateWrapper (Engineered Features Version) ---
+World model and scaler loaded successfully.
+Original observation space shape: (19,)
+Engineered features added: 39
+Enriched observation space shape: (58,)
+--- Initializing EnrichedStateWrapper (Engineered Features Version) ---
+World model and scaler loaded successfully.
+Original observation space shape: (19,)
+Engineered features added: 39
+Enriched observation space shape: (58,)
+--- Initializing EnrichedStateWrapper (Engineered Features Version) ---
+World model and scaler loaded successfully.
+Original observation space shape: (19,)
+Engineered features added: 39
+Enriched observation space shape: (58,)
+--- Initializing EnrichedStateWrapper (Engineered Features Version) ---
+World model and scaler loaded successfully.
+Original observation space shape: (19,)
+Engineered features added: 39
+Enriched observation space shape: (58,)
+--- Initializing EnrichedStateWrapper (Engineered Features Version) ---
+World model and scaler loaded successfully.
+Original observation space shape: (19,)
+Engineered features added: 39
+Enriched observation space shape: (58,)
+--- Initializing EnrichedStateWrapper (Engineered Features Version) ---
+World model and scaler loaded successfully.
+Original observation space shape: (19,)
+Engineered features added: 39
+Enriched observation space shape: (58,)
+--- Initializing EnrichedStateWrapper (Engineered Features Version) ---
+World model and scaler loaded successfully.
+Original observation space shape: (19,)
+Engineered features added: 39
+Enriched observation space shape: (58,)
+--- Initializing EnrichedStateWrapper (Engineered Features Version) ---
+World model and scaler loaded successfully.
+Original observation space shape: (19,)
+Engineered features added: 39
+Enriched observation space shape: (58,)
+Traceback (most recent call last):
+  File "/homes/ckowalski/Water_competition/water_challenge/train_enhanced_reinforcement_agent_with_w+b_parallelization.py", line 64, in <module>
+    eval_callback = EvalCallback(eval_env, ...)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/homes/ckowalski/miniconda3/lib/python3.12/site-packages/stable_baselines3/common/callbacks.py", line 388, in __init__
+    self.callback_on_new_best.parent = self
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ellipsis' object has no attribute 'parent'
+[1;34mwandb[0m: 
+[1;34mwandb[0m: 🚀 View run [33mpeachy-resonance-1[0m at: [34mhttps://wandb.ai/christoph-kowalski/water-chlorine-control-speed-test/runs/jvn677e4[0m
+[1;34mwandb[0m: Find logs at: [1;35mwandb/run-20250722_153738-jvn677e4/logs[0m

@@ -1,0 +1,75 @@
+Process 0 of Job 157613 with the local id 0 using gpu id              +++0 (we may use gpu: 0 on servant-1.GPU.CIT-EC.NET)
+computing on Tesla P100-PCIE-16GB
+done
+2025-07-23 08:13:35.033548: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1753251215.083182 2590033 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1753251215.098568 2590033 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1753251215.138059 2590033 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1753251215.138108 2590033 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1753251215.138116 2590033 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1753251215.138122 2590033 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+2025-07-23 08:13:35.149375: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+wandb: Currently logged in as: christoph-kowalski to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.21.0
+wandb: Run data is saved locally in /homes/ckowalski/Water_competition/water_challenge/wandb/run-20250723_081341-0110o3i4
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run elated-dust-7
+wandb: ⭐️ View project at https://wandb.ai/christoph-kowalski/water-chlorine-control-speed-test
+wandb: 🚀 View run at https://wandb.ai/christoph-kowalski/water-chlorine-control-speed-test/runs/0110o3i4
+/homes/ckowalski/miniconda3/lib/python3.12/site-packages/stable_baselines3/common/on_policy_algorithm.py:150: UserWarning: You are trying to run PPO on the GPU, but it is primarily intended to run on the CPU when not using a CNN policy (you are using ActorCriticPolicy which should be a MlpPolicy). See https://github.com/DLR-RM/stable-baselines3/issues/1245 for more info. You can pass `device='cpu'` or `export CUDA_VISIBLE_DEVICES=` to force using the CPU.Note: The model will train, but the GPU utilization will be poor and the training might take longer than on CPU.
+  warnings.warn(
+Set multiprocessing start method to 'spawn'.
+--- Wrapper (PID: 2590033) Initializing PyTorch Version ---
+Wrapper (PID: 2590033) loaded PyTorch model and scaler.
+--- Wrapper (PID: 2590033) Initializing PyTorch Version ---
+Wrapper (PID: 2590033) loaded PyTorch model and scaler.
+--- Wrapper (PID: 2590033) Initializing PyTorch Version ---
+Wrapper (PID: 2590033) loaded PyTorch model and scaler.
+--- Wrapper (PID: 2590033) Initializing PyTorch Version ---
+Wrapper (PID: 2590033) loaded PyTorch model and scaler.
+--- Wrapper (PID: 2590033) Initializing PyTorch Version ---
+Wrapper (PID: 2590033) loaded PyTorch model and scaler.
+--- Wrapper (PID: 2590033) Initializing PyTorch Version ---
+Wrapper (PID: 2590033) loaded PyTorch model and scaler.
+--- Wrapper (PID: 2590033) Initializing PyTorch Version ---
+Wrapper (PID: 2590033) loaded PyTorch model and scaler.
+--- Wrapper (PID: 2590033) Initializing PyTorch Version ---
+Wrapper (PID: 2590033) loaded PyTorch model and scaler.
+--- Wrapper (PID: 2590033) Initializing PyTorch Version ---
+Wrapper (PID: 2590033) loaded PyTorch model and scaler.
+--- Wrapper (PID: 2590033) Initializing PyTorch Version ---
+Wrapper (PID: 2590033) loaded PyTorch model and scaler.
+--- Wrapper (PID: 2590033) Initializing PyTorch Version ---
+Wrapper (PID: 2590033) loaded PyTorch model and scaler.
+--- Wrapper (PID: 2590033) Initializing PyTorch Version ---
+Wrapper (PID: 2590033) loaded PyTorch model and scaler.
+--- Wrapper (PID: 2590033) Initializing PyTorch Version ---
+Wrapper (PID: 2590033) loaded PyTorch model and scaler.
+--- Wrapper (PID: 2590033) Initializing PyTorch Version ---
+Wrapper (PID: 2590033) loaded PyTorch model and scaler.
+--- Wrapper (PID: 2590033) Initializing PyTorch Version ---
+Wrapper (PID: 2590033) loaded PyTorch model and scaler.
+--- Wrapper (PID: 2590033) Initializing PyTorch Version ---
+Wrapper (PID: 2590033) loaded PyTorch model and scaler.
+--- Wrapper (PID: 2590033) Initializing PyTorch Version ---
+Wrapper (PID: 2590033) loaded PyTorch model and scaler.
+Using cuda device
+Error 520 - an MSX project is already opened.
+Error 520 - an MSX project is already opened.
+Error 520 - an MSX project is already opened.
+Error 520 - an MSX project is already opened.
+Error 520 - an MSX project is already opened.
+Error 520 - an MSX project is already opened.
+Error 520 - an MSX project is already opened.
+Error 520 - an MSX project is already opened.
+Error 520 - an MSX project is already opened.
+Error 520 - an MSX project is already opened.
+Error 520 - an MSX project is already opened.
+Error 520 - an MSX project is already opened.
+Error 520 - an MSX project is already opened.
+Error 520 - an MSX project is already opened.
+Error 520 - an MSX project is already opened.
+Logging to runs/0110o3i4/PPO_1
+/var/spool/slurmd/job157613/slurm_script: line 26: 2590033 Segmentation fault      python train_enhanced_reinforcement_agent_with_w+b_parallelization.py

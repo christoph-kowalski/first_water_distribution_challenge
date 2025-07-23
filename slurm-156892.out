@@ -1,0 +1,34 @@
+Process 0 of Job 156892 with the local id 0 using gpu id              +++0 (we may use gpu: 0 on servant-1.GPU.CIT-EC.NET)
+computing on Tesla P100-PCIE-16GB
+done
+Starting data generation for 1 episodes...
+Scenario simulation for scenarios with id:  0
+Generating Episodes:   0%|          | 0/1 [00:00<?, ?it/s]Generating Episodes: 100%|██████████| 1/1 [04:47<00:00, 287.68s/it]Generating Episodes: 100%|██████████| 1/1 [04:47<00:00, 287.68s/it]
+Scenario simulation for scenarios with id:  1
+Generating Episodes:   0%|          | 0/1 [00:00<?, ?it/s]Generating Episodes:   0%|          | 0/1 [03:41<?, ?it/s]
+Traceback (most recent call last):
+  File "/homes/ckowalski/Water_competition/water_challenge/create_training_data.py", line 117, in <module>
+    generate_trajectories(NUM_EPISODES_PER_SCENARIO, file_path)
+  File "/homes/ckowalski/Water_competition/water_challenge/create_training_data.py", line 73, in generate_trajectories
+    next_obs, reward, terminated, truncated, info = env.step(action)
+                                                    ^^^^^^^^^^^^^^^^
+  File "/homes/ckowalski/miniconda3/lib/python3.12/site-packages/epyt_control/envs/rl_env.py", line 240, in step
+    current_scada_data, terminated = self._next_sim_itr()
+                                     ^^^^^^^^^^^^^^^^^^^^
+  File "/homes/ckowalski/miniconda3/lib/python3.12/site-packages/epyt_control/envs/rl_env.py", line 115, in _next_sim_itr
+    next(self._sim_generator)
+  File "/homes/ckowalski/miniconda3/lib/python3.12/site-packages/epyt_flow/simulation/scenario_simulator.py", line 2204, in run_advanced_quality_simulation_as_generator
+    total_time, tleft = self.epanet_api.stepMSXQualityAnalysisTimeLeft()
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/homes/ckowalski/miniconda3/lib/python3.12/site-packages/epyt/epanet.py", line 11561, in stepMSXQualityAnalysisTimeLeft
+    t, tleft = self.msx.MSXstep()
+               ^^^^^^^^^^^^^^^^^^
+  File "/homes/ckowalski/miniconda3/lib/python3.12/site-packages/epyt_flow/simulation/backend/my_epyt.py", line 265, in MSXstep
+    return super().MSXstep()
+           ^^^^^^^^^^^^^^^^^
+  File "/homes/ckowalski/miniconda3/lib/python3.12/site-packages/epyt/epanet.py", line 16875, in MSXstep
+    Warning(self.MSXerror(err))
+            ^^^^^^^^^^^^^^^^^^
+  File "/homes/ckowalski/miniconda3/lib/python3.12/site-packages/epyt_flow/simulation/backend/my_epyt.py", line 165, in MSXerror
+    raise RuntimeError(self.__last_error_desc)
+RuntimeError: Error 513 - could not integrate reaction rate expressions.

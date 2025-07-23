@@ -1,0 +1,29 @@
+Process 0 of Job 157659 with the local id 0 using gpu id              +++0 (we may use gpu: 0 on servant-4.GPU.CIT-EC.NET)
+computing on NVIDIA GeForce GTX 1080 Ti
+done
+2025-07-23 11:24:36.343081: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1753262676.570440 3619673 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1753262676.630783 3619673 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1753262677.031070 3619673 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1753262677.031137 3619673 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1753262677.031145 3619673 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1753262677.031152 3619673 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+2025-07-23 11:24:37.043697: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+wandb: Currently logged in as: christoph-kowalski to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.21.0
+wandb: Run data is saved locally in /homes/ckowalski/Water_competition/water_challenge/wandb/run-20250723_112447-un5c3ezg
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run volcanic-grass-11
+wandb: ⭐️ View project at https://wandb.ai/christoph-kowalski/water-chlorine-control
+wandb: 🚀 View run at https://wandb.ai/christoph-kowalski/water-chlorine-control/runs/un5c3ezg
+Creating Training Environment...
+Traceback (most recent call last):
+  File "/homes/ckowalski/Water_competition/water_challenge/train_enhanced_reinforcement_agent_with_w+b.py", line 60, in <module>
+    train_env = EnrichedStateWrapper(base_train_env)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: EnrichedStateWrapper.__init__() missing 2 required positional arguments: 'model_path' and 'scaler_path'
+[1;34mwandb[0m: 
+[1;34mwandb[0m: 🚀 View run [33mvolcanic-grass-11[0m at: [34mhttps://wandb.ai/christoph-kowalski/water-chlorine-control/runs/un5c3ezg[0m
+[1;34mwandb[0m: Find logs at: [1;35mwandb/run-20250723_112447-un5c3ezg/logs[0m

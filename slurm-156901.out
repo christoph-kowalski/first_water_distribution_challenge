@@ -1,0 +1,3 @@
+Process 0 of Job 156901 with the local id 0 using gpu id              +++0 (we may use gpu: 0 on servant-1.GPU.CIT-EC.NET)
+computing on Tesla P100-PCIE-16GB
+slurmstepd-servant-1: error: *** JOB 156901 ON servant-1 CANCELLED AT 2025-07-17T11:39:05 ***

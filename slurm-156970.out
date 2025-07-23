@@ -1,0 +1,11 @@
+Process 0 of Job 156970 with the local id 0 using gpu id              +++0 (we may use gpu: 0 on worker-2.GPU.CIT-EC.NET)
+computing on NVIDIA A40
+done
+5
+Starting data generation for Scenario 5...
+Scenario 5:   0%|          | 0/1 [00:00<?, ?it/s]Scenario 5: 100%|██████████| 1/1 [02:02<00:00, 122.58s/it]Scenario 5: 100%|██████████| 1/1 [02:02<00:00, 122.63s/it]
+
+Converting 864 data points to NumPy arrays for saving...
+Saving data for scenario 5 to train_data/parallel/trajectory_data_scenario_5.parquet...
+Finished scenario 5.
+Finished scenario 5.

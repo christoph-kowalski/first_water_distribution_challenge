@@ -1,0 +1,7 @@
+Process 0 of Job 152317 with the local id 0 using gpu id              +++0 (we may use gpu: 0 on worker-2.GPU.CIT-EC.NET)
+computing on NVIDIA A40
+done
+  File "/homes/ckowalski/Water_competition/water_challenge/train_reinforcement_agent.py", line 12
+    print("A2C with RecurrentActorCriticPolicy and 10_000_000 timesteps"")
+                                                                        ^
+SyntaxError: unterminated string literal (detected at line 12)

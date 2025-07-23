@@ -1,0 +1,3 @@
+Process 0 of Job 157487 with the local id 0 using gpu id              +++0 (we may use gpu: 0 on worker-2.GPU.CIT-EC.NET)
+computing on NVIDIA A40
+slurmstepd-worker-2: error: *** JOB 157487 ON worker-2 CANCELLED AT 2025-07-22T09:08:15 ***

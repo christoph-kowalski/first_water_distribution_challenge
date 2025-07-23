@@ -1,0 +1,7 @@
+Process 0 of Job 156934 with the local id 0 using gpu id              +++0 (we may use gpu: 0 on servant-1.GPU.CIT-EC.NET)
+computing on Tesla P100-PCIE-16GB
+done
+/var/spool/slurmd/job156934/slurm_script: line 19: SCENARIO_ID: command not found
+
+usage: run_data_creation_parallel.py [-h] --scenario_id SCENARIO_ID
+run_data_creation_parallel.py: error: argument --scenario_id: invalid int value: ''

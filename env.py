@@ -140,5 +140,14 @@ class WaterChlorinationEnv(EpanetMsxControlEnv):
 
         # Linear right region: from reward_at_0_4 to -1 between 0.4 and 0.6
         rewards[right_mask] = -((reward_at_0_4 + 1) / 0.2) * (cl2_concentrations[right_mask] - 0.4) + reward_at_0_4
-        return float(np.mean(rewards))
+        mean_reward = np.mean(rewards)
+        min_reward = np.min(rewards)
+
+        # Weights must be chosen carefully. Start with a heavy penalty on the min.
+        w_mean = 0.7  # Weight for overall performance
+        w_min = 0.3   # Weight for the worst-case performance
+
+        final_reward = w_mean * mean_reward + w_min * min_reward
+        return float(final_reward)
+        #return float(np.mean(rewards))
 

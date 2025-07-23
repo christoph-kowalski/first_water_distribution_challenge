@@ -1,0 +1,128 @@
+_wandb:
+    value:
+        cli_version: 0.21.0
+        code_path: code/train_enhanced_reinforcement_agent_with_w+b_parallelization.py
+        e:
+            s9qh2nagh9lcvbfvk88ferg3ucip160k:
+                codePath: train_enhanced_reinforcement_agent_with_w+b_parallelization.py
+                codePathLocal: train_enhanced_reinforcement_agent_with_w+b_parallelization.py
+                cpu_count: 40
+                cpu_count_logical: 40
+                cudaVersion: "12.4"
+                disk:
+                    /:
+                        total: "105724903424"
+                        used: "55166701568"
+                email: christoph.kowalski@uni-bielefeld.de
+                executable: /homes/ckowalski/miniconda3/bin/python
+                git:
+                    commit: 5ca4a12bd5247b964034cdb0a9900bce9faa86e0
+                    remote: https://gitlab.ub.uni-bielefeld.de/ckowalski/water_challenge.git
+                gpu: Tesla P100-PCIE-16GB
+                gpu_count: 1
+                gpu_nvidia:
+                    - architecture: Pascal
+                      cudaCores: 3584
+                      memoryTotal: "17179869184"
+                      name: Tesla P100-PCIE-16GB
+                      uuid: GPU-641f5e9c-84e3-472f-3876-468e6472b753
+                host: servant-1.GPU.CIT-EC.NET
+                memory:
+                    total: "232199753728"
+                os: Linux-6.8.0-59-generic-x86_64-with-glibc2.35
+                program: /homes/ckowalski/Water_competition/water_challenge/train_enhanced_reinforcement_agent_with_w+b_parallelization.py
+                python: CPython 3.12.2
+                root: /homes/ckowalski/Water_competition/water_challenge
+                slurm:
+                    cluster_name: gpuv2
+                    conf: /etc/slurm/slurm.conf
+                    cpus_on_node: "16"
+                    cpus_per_task: "16"
+                    gpus_on_node: "1"
+                    gtids: "0"
+                    job_account: study
+                    job_cpus_per_node: "16"
+                    job_gid: "12000"
+                    job_gpus: "0"
+                    job_id: "157630"
+                    job_name: run_training.sh
+                    job_nodelist: servant-1
+                    job_num_nodes: "1"
+                    job_partition: study
+                    job_qos: normal
+                    job_uid: "29266"
+                    job_user: ckowalski
+                    jobid: "157630"
+                    localid: "0"
+                    mem_per_node: "25000"
+                    nnodes: "1"
+                    node_aliases: (null)
+                    nodeid: "0"
+                    nodelist: servant-1
+                    prio_process: "0"
+                    procid: "0"
+                    submit_dir: /homes/ckowalski/Water_competition/water_challenge
+                    submit_host: login-1.GPU.CIT-EC.NET
+                    task_pid: "2950750"
+                    tasks_per_node: "1"
+                    topology_addr: servant-1
+                    topology_addr_pattern: node
+                    working_cluster: gpuv2:controller-1.GPU.CIT-EC.NET:6817:9472:109
+                startedAt: "2025-07-23T07:32:13.497640Z"
+                writerId: s9qh2nagh9lcvbfvk88ferg3ucip160k
+        m: []
+        python_version: 3.12.2
+        t:
+            "1":
+                - 1
+                - 2
+                - 3
+                - 5
+                - 53
+            "2":
+                - 1
+                - 2
+                - 3
+                - 5
+                - 53
+            "3":
+                - 16
+                - 22
+                - 35
+            "4": 3.12.2
+            "5": 0.21.0
+            "12": 0.21.0
+            "13": linux-x86_64
+batch_size:
+    value: 128
+ent_coef:
+    value: 0.01
+env_id:
+    value: WaterChlorination-v0
+gae_lambda:
+    value: 0.95
+gamma:
+    value: 0.995
+learning_rate:
+    value: 0.0001
+n_epochs:
+    value: 20
+n_steps:
+    value: 4096
+num_cpu:
+    value: 12
+policy_kwargs:
+    value:
+        net_arch:
+            pi:
+                - 128
+                - 128
+            vf:
+                - 128
+                - 128
+policy_type:
+    value: MlpPolicy
+scenario_id:
+    value: 0
+total_timesteps:
+    value: 2000000

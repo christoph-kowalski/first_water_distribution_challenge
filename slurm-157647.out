@@ -1,0 +1,11 @@
+Process 0 of Job 157647 with the local id 0 using gpu id              +++0 (we may use gpu: 0 on worker-2.GPU.CIT-EC.NET)
+computing on NVIDIA A40
+done
+Traceback (most recent call last):
+  File "/homes/ckowalski/Water_competition/water_challenge/train_enhanced_reinforcement_agent_with_w+b.py", line 17, in <module>
+    from enriched_env_wrapper_pytorch import EnrichedStateWrapper 
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/homes/ckowalski/Water_competition/water_challenge/enriched_env_wrapper_pytorch.py", line 110
+    print("Time taken: " time.time()-start)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: invalid syntax. Perhaps you forgot a comma?
