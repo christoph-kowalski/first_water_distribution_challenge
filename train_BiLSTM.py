@@ -18,7 +18,7 @@ import sys
 import numpy as np
 import tensorflow as tf
 from tensorflow.keras.models import Sequential, load_model
-from tensorflow.keras.layers import LSTM, Dense, Dropout, Input
+from tensorflow.keras.layers import LSTM, Dense, Dropout, Input, Bidirectional
 from tensorflow.keras.callbacks import ModelCheckpoint, EarlyStopping
 import matplotlib.pyplot as plt
 from sklearn.model_selection import train_test_split
@@ -37,7 +37,7 @@ NUM_ACTION_FEATURES = 5    # Number of 'action_*' keys (0 to 4)
 EPISODE_LENGTH = 864       # Number of steps in each experiment
 
 # The model's input will have this many features
-NUM_TOTAL_INPUT_FEATURES = NUM_OBS_FEATURES + NUM_ACTION_FEATURES
+NUM_TOTAL_INPUT_FEATURES = NUM_OBS_FEATURES + NUM_ACTION_FEATURES + 1
 # The model's output will predict only the observations
 NUM_TARGET_FEATURES = NUM_OBS_FEATURES
 
@@ -52,8 +52,8 @@ EPOCHS = 100            # Max number of training epochs
 BATCH_SIZE = 128        # Batch size for training
 
 # --- File Paths ---
-SCALER_PATH = 'train_data_100/data_scaler_episodic_l12_h15steps_big_net_new.gz'
-BEST_MODEL_PATH = 'train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new.h5'
+SCALER_PATH = 'train_data_100/data_scaler_episodic_l12_h15steps_biLSTM_big_net_new.gz'
+BEST_MODEL_PATH = 'train_data_100/chlorine_predictor_episodic_best_l12_h15steps_biLSTM_big_net_new.h5'
 
 # ==============================================================================
 #  HELPER FUNCTIONS
@@ -77,9 +77,12 @@ def load_and_restructure_data(directory, file_list):
                 # Stack actions
                 action_arrays = [data_file[f'action_{i}'] for i in range(NUM_ACTION_FEATURES)]
                 action_stack = np.stack(action_arrays, axis=1)
-                
+
+                # Stack Step
+                step_array = data_file['step'].reshape(-1, 1)
+
                 # Combine obs and actions into a single feature matrix
-                combined_features = np.concatenate([obs_stack, action_stack], axis=1)
+                combined_features = np.concatenate([obs_stack, action_stack, step_array], axis=1)
                 all_data_list.append(combined_features)
         except (KeyError, FileNotFoundError) as e:
             print(f"Error processing file {file_path}: {e}")
@@ -180,9 +183,9 @@ if __name__ == "__main__":
     print("\n--- Step 4: Building the LSTM Model ---")
     model = Sequential([
         Input(shape=(LOOKBACK, NUM_TOTAL_INPUT_FEATURES)), # Input includes obs + actions
-        LSTM(units=LSTM_UNITS_1, return_sequences=True),
+        Bidirectional(LSTM(units=LSTM_UNITS_1, return_sequences=True)),
         Dropout(DROPOUT_RATE),
-        LSTM(units=LSTM_UNITS_2),
+        Bidirectional(LSTM(units=LSTM_UNITS_2)),
         Dropout(DROPOUT_RATE),
         Dense(units=DENSE_UNITS, activation='relu'),
         Dense(units=HORIZON * NUM_TARGET_FEATURES), # Output predicts only obs
@@ -199,6 +202,7 @@ if __name__ == "__main__":
     early_stopping = EarlyStopping(
         monitor='val_loss', patience=10, restore_best_weights=True, verbose=1
     )
+
     history = model.fit(
         X_train, y_train,
         epochs=EPOCHS,
