@@ -17,8 +17,8 @@ from env import WaterChlorinationEnv
 from enriched_env_wrapper_version2 import EnrichedStateWrapper 
 from scenarios import load_scenario
 
-SCALER_PATH = 'train_data_100/data_scaler_episodic_l12_h15steps_big_net_new.gz'
-WORLD_MODEL_PATH = 'train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new.h5'
+SCALER_PATH = 'train_data_100/data_scaler_episodic_l12_h15steps_biLSTM_big_net_new.gz '
+WORLD_MODEL_PATH = 'train_data_100/chlorine_predictor_episodic_best_STUDENT_l12_h15steps_small_net_new.h5'
 
 
 # ==================================================================

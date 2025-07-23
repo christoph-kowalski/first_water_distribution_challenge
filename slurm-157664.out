@@ -1,0 +1,27 @@
+Process 0 of Job 157664 with the local id 0 using gpu id              +++0 (we may use gpu: 0 on worker-2.GPU.CIT-EC.NET)
+computing on NVIDIA A40
+done
+2025-07-23 12:41:02.238469: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1753267262.256556 2480294 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1753267262.262143 2480294 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1753267262.280419 2480294 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1753267262.280441 2480294 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1753267262.280447 2480294 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1753267262.280453 2480294 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+2025-07-23 12:41:02.285821: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+wandb: Currently logged in as: christoph-kowalski to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.21.0
+wandb: Run data is saved locally in /homes/ckowalski/Water_competition/water_challenge/wandb/run-20250723_124105-5seub61p
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run daily-silence-14
+wandb: ⭐️ View project at https://wandb.ai/christoph-kowalski/water-chlorine-control
+wandb: 🚀 View run at https://wandb.ai/christoph-kowalski/water-chlorine-control/runs/5seub61p
+I0000 00:00:1753267267.969729 2480294 gpu_device.cc:2019] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 43713 MB memory:  -> device: 0, name: NVIDIA A40, pci bus id: 0000:09:00.0, compute capability: 8.6
+ERROR loading world model or scaler: Could not locate function 'mse'. Make sure custom classes are decorated with `@keras.saving.register_keras_serializable()`. Full object config: {'module': 'keras.metrics', 'class_name': 'function', 'config': 'mse', 'registered_name': 'mse'}
+Creating Training Environment...
+--- Initializing EnrichedStateWrapper (Engineered Features Version) ---
+[1;34mwandb[0m: 
+[1;34mwandb[0m: 🚀 View run [33mdaily-silence-14[0m at: [34mhttps://wandb.ai/christoph-kowalski/water-chlorine-control/runs/5seub61p[0m
+[1;34mwandb[0m: Find logs at: [1;35mwandb/run-20250723_124105-5seub61p/logs[0m

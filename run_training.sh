@@ -23,4 +23,5 @@ echo "done"
 #conda activate WaterDistribution
 
 # run script
-python train_enhanced_reinforcement_agent_with_w+b.py 
+python train_reinforcement_agent.py
+ 

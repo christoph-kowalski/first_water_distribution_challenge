@@ -1,0 +1,109 @@
+diff --git a/enriched_env_wrapper_version2.py b/enriched_env_wrapper_version2.py
+index e098b93..0fc4860 100644
+--- a/enriched_env_wrapper_version2.py
++++ b/enriched_env_wrapper_version2.py
+@@ -47,7 +47,7 @@ class EnrichedStateWrapper(gym.Wrapper):
+ 
+         # --- Load the World Model and Scaler ---
+         try:
+-            self.world_model = load_model(model_path)
++            self.world_model = load_model(model_path,compile=False)
+             self.scaler = joblib.load(scaler_path)
+             print("World model and scaler loaded successfully.")
+         except Exception as e:
+diff --git a/run_training.sh b/run_training.sh
+index 89f13c2..191ca99 100644
+--- a/run_training.sh
++++ b/run_training.sh
+@@ -23,4 +23,5 @@ echo "done"
+ #conda activate WaterDistribution
+ 
+ # run script
+-python train_enhanced_reinforcement_agent_with_w+b.py 
++python train_reinforcement_agent.py
++ 
+diff --git a/runs/hzal8fvg/PPO_1/events.out.tfevents.1753190135.servant-1.GPU.CIT-EC.NET.1796753.0 b/runs/hzal8fvg/PPO_1/events.out.tfevents.1753190135.servant-1.GPU.CIT-EC.NET.1796753.0
+index da59a31..11bc83e 100644
+Binary files a/runs/hzal8fvg/PPO_1/events.out.tfevents.1753190135.servant-1.GPU.CIT-EC.NET.1796753.0 and b/runs/hzal8fvg/PPO_1/events.out.tfevents.1753190135.servant-1.GPU.CIT-EC.NET.1796753.0 differ
+diff --git a/runs/i19zydr2/PPO_1/events.out.tfevents.1753266486.worker-2.GPU.CIT-EC.NET.2337160.0 b/runs/i19zydr2/PPO_1/events.out.tfevents.1753266486.worker-2.GPU.CIT-EC.NET.2337160.0
+index 8175d74..202cd13 100644
+Binary files a/runs/i19zydr2/PPO_1/events.out.tfevents.1753266486.worker-2.GPU.CIT-EC.NET.2337160.0 and b/runs/i19zydr2/PPO_1/events.out.tfevents.1753266486.worker-2.GPU.CIT-EC.NET.2337160.0 differ
+diff --git a/slurm-157534.out b/slurm-157534.out
+index 8d143b4..0cb8e76 100644
+--- a/slurm-157534.out
++++ b/slurm-157534.out
+@@ -747,3 +747,26 @@ Episode length: 864.00 +/- 0.00
+ |    time_elapsed    | 75441    |
+ |    total_timesteps | 110592   |
+ ---------------------------------
++-----------------------------------------
++| rollout/                |             |
++|    ep_len_mean          | 909         |
++|    ep_rew_mean          | -5.39e+03   |
++| time/                   |             |
++|    fps                  | 1           |
++|    iterations           | 28          |
++|    time_elapsed         | 77391       |
++|    total_timesteps      | 114688      |
++| train/                  |             |
++|    approx_kl            | 0.006725394 |
++|    clip_fraction        | 0.0721      |
++|    clip_range           | 0.2         |
++|    entropy_loss         | -7.3        |
++|    explained_variance   | 0           |
++|    learning_rate        | 0.0001      |
++|    loss                 | 3.46e+03    |
++|    n_updates            | 540         |
++|    policy_gradient_loss | -0.00446    |
++|    std                  | 1.05        |
++|    value_loss           | 7.24e+03    |
++-----------------------------------------
++slurmstepd-servant-1: error: *** JOB 157534 ON servant-1 CANCELLED AT 2025-07-23T12:51:40 ***
+diff --git a/slurm-157663.out b/slurm-157663.out
+index c8e0624..227f241 100644
+--- a/slurm-157663.out
++++ b/slurm-157663.out
+@@ -34,3 +34,13 @@ Wrapping the env with a `Monitor` wrapper
+ Wrapping the env in a DummyVecEnv.
+ --- Starting Training ---
+ Logging to runs/i19zydr2/PPO_1
++---------------------------------
++| rollout/           |          |
++|    ep_len_mean     | 864      |
++|    ep_rew_mean     | -835     |
++| time/              |          |
++|    fps             | 4        |
++|    iterations      | 1        |
++|    time_elapsed    | 849      |
++|    total_timesteps | 4096     |
++---------------------------------
+diff --git a/train_enhanced_reinforcement_agent_with_w+b.py b/train_enhanced_reinforcement_agent_with_w+b.py
+index 8a94a45..68c886d 100644
+--- a/train_enhanced_reinforcement_agent_with_w+b.py
++++ b/train_enhanced_reinforcement_agent_with_w+b.py
+@@ -17,8 +17,8 @@ from env import WaterChlorinationEnv
+ from enriched_env_wrapper_version2 import EnrichedStateWrapper 
+ from scenarios import load_scenario
+ 
+-SCALER_PATH = 'train_data_100/data_scaler_episodic_l12_h15steps_big_net_new.gz'
+-WORLD_MODEL_PATH = 'train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new.h5'
++SCALER_PATH = 'train_data_100/data_scaler_episodic_l12_h15steps_biLSTM_big_net_new.gz '
++WORLD_MODEL_PATH = 'train_data_100/chlorine_predictor_episodic_best_STUDENT_l12_h15steps_small_net_new.h5'
+ 
+ 
+ # ==================================================================
+diff --git a/wandb/latest-run b/wandb/latest-run
+index 4ee7004..1007d83 120000
+--- a/wandb/latest-run
++++ b/wandb/latest-run
+@@ -1 +1 @@
+-run-20250723_122718-i19zydr2
+\ No newline at end of file
++run-20250723_125251-a7kpizx3
+\ No newline at end of file
+diff --git a/wandb/run-20250722_151339-hzal8fvg/run-hzal8fvg.wandb b/wandb/run-20250722_151339-hzal8fvg/run-hzal8fvg.wandb
+index 2c9c0c8..a0ba1d3 100644
+Binary files a/wandb/run-20250722_151339-hzal8fvg/run-hzal8fvg.wandb and b/wandb/run-20250722_151339-hzal8fvg/run-hzal8fvg.wandb differ
+diff --git a/wandb/run-20250723_122718-i19zydr2/run-i19zydr2.wandb b/wandb/run-20250723_122718-i19zydr2/run-i19zydr2.wandb
+index 51ef9dd..7973e2c 100644
+Binary files a/wandb/run-20250723_122718-i19zydr2/run-i19zydr2.wandb and b/wandb/run-20250723_122718-i19zydr2/run-i19zydr2.wandb differ

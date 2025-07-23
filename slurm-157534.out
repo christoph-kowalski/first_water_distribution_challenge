@@ -747,3 +747,26 @@ Episode length: 864.00 +/- 0.00
 |    time_elapsed    | 75441    |
 |    total_timesteps | 110592   |
 ---------------------------------
+-----------------------------------------
+| rollout/                |             |
+|    ep_len_mean          | 909         |
+|    ep_rew_mean          | -5.39e+03   |
+| time/                   |             |
+|    fps                  | 1           |
+|    iterations           | 28          |
+|    time_elapsed         | 77391       |
+|    total_timesteps      | 114688      |
+| train/                  |             |
+|    approx_kl            | 0.006725394 |
+|    clip_fraction        | 0.0721      |
+|    clip_range           | 0.2         |
+|    entropy_loss         | -7.3        |
+|    explained_variance   | 0           |
+|    learning_rate        | 0.0001      |
+|    loss                 | 3.46e+03    |
+|    n_updates            | 540         |
+|    policy_gradient_loss | -0.00446    |
+|    std                  | 1.05        |
+|    value_loss           | 7.24e+03    |
+-----------------------------------------
+slurmstepd-servant-1: error: *** JOB 157534 ON servant-1 CANCELLED AT 2025-07-23T12:51:40 ***

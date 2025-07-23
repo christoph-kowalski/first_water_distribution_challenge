@@ -47,7 +47,7 @@ class EnrichedStateWrapper(gym.Wrapper):
 
         # --- Load the World Model and Scaler ---
         try:
-            self.world_model = load_model(model_path)
+            self.world_model = load_model(model_path,compile=False)
             self.scaler = joblib.load(scaler_path)
             print("World model and scaler loaded successfully.")
         except Exception as e:

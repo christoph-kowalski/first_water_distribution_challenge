@@ -1,0 +1,27 @@
+diff --git a/train_enhanced_reinforcement_agent_with_w+b.py b/train_enhanced_reinforcement_agent_with_w+b.py
+index 8a94a45..68c886d 100644
+--- a/train_enhanced_reinforcement_agent_with_w+b.py
++++ b/train_enhanced_reinforcement_agent_with_w+b.py
+@@ -17,8 +17,8 @@ from env import WaterChlorinationEnv
+ from enriched_env_wrapper_version2 import EnrichedStateWrapper 
+ from scenarios import load_scenario
+ 
+-SCALER_PATH = 'train_data_100/data_scaler_episodic_l12_h15steps_big_net_new.gz'
+-WORLD_MODEL_PATH = 'train_data_100/chlorine_predictor_episodic_best_l12_h15steps_big_net_new.h5'
++SCALER_PATH = 'train_data_100/data_scaler_episodic_l12_h15steps_biLSTM_big_net_new.gz '
++WORLD_MODEL_PATH = 'train_data_100/chlorine_predictor_episodic_best_STUDENT_l12_h15steps_small_net_new.h5'
+ 
+ 
+ # ==================================================================
+diff --git a/wandb/latest-run b/wandb/latest-run
+index 4ee7004..a741bf0 120000
+--- a/wandb/latest-run
++++ b/wandb/latest-run
+@@ -1 +1 @@
+-run-20250723_122718-i19zydr2
+\ No newline at end of file
++run-20250723_124105-5seub61p
+\ No newline at end of file
+diff --git a/wandb/run-20250722_151339-hzal8fvg/run-hzal8fvg.wandb b/wandb/run-20250722_151339-hzal8fvg/run-hzal8fvg.wandb
+index 2c9c0c8..9ea0f83 100644
+Binary files a/wandb/run-20250722_151339-hzal8fvg/run-hzal8fvg.wandb and b/wandb/run-20250722_151339-hzal8fvg/run-hzal8fvg.wandb differ
