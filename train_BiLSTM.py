@@ -43,7 +43,7 @@ NUM_TARGET_FEATURES = NUM_OBS_FEATURES
 
 # --- Model & Training Parameters ---
 LOOKBACK = 12           # Use the last 24 timesteps as input
-HORIZON = 15             # Predict the state 3 timesteps into the future
+HORIZON = 15            # Predict the state 3 timesteps into the future
 LSTM_UNITS_1 = 256      # Neurons in the first LSTM layer
 LSTM_UNITS_2 = 128      # Neurons in the second LSTM layer
 DENSE_UNITS = 64        # Neurons in the Dense layer
@@ -239,7 +239,7 @@ if __name__ == "__main__":
     dummy_y_val[:, :NUM_TARGET_FEATURES] = y_val
     y_val_original = scaler.inverse_transform(dummy_y_val)[:, :NUM_TARGET_FEATURES]
 
-    obs_feature_to_plot = 0
+    obs_feature_to_plot = 3
     time_range_to_plot = 200
     
     plt.figure(figsize=(15, 7))

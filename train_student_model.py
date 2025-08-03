@@ -3,11 +3,10 @@ import sys
 import numpy as np
 import tensorflow as tf
 from tensorflow.keras.models import Sequential, load_model
-from tensorflow.keras.layers import LSTM, Dense, Dropout, Input, Bidirectional
+from tensorflow.keras.layers import LSTM, Dense, Dropout, Input
 from tensorflow.keras.callbacks import ModelCheckpoint, EarlyStopping
 import matplotlib.pyplot as plt
 from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import MinMaxScaler
 import joblib
 
 # ==============================================================================
@@ -111,7 +110,6 @@ def create_episodic_sequences(data, lookback, horizon, episode_len):
 
     return np.array(all_X), np.array(all_y)
 
-1
 # ==============================================================================
 #  MAIN EXECUTION SCRIPT
 # ==============================================================================
