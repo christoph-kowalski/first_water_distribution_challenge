@@ -45,3 +45,39 @@ class ChlorinationControlPolicyRandom(ChlorinationControlPolicy):
     """
     def compute_action(self, observations: np.ndarray) -> np.ndarray:
         return self._gym_action_space.sample()
+
+
+class StableConstantPolicy(ChlorinationControlPolicy):
+    """
+    Control policy that applies a constant injection rate at all sources.
+    This policy does not use observations; it's a fixed controller.
+    """
+
+    def __init__(self, env, injection_rates: np.ndarray):
+        super().__init__(env)
+
+        # Ensure the injection rates match the number of controllable sources
+        num_actions = len(self._gym_action_space.low)
+        if len(injection_rates) != num_actions:
+            raise ValueError(f"Length of injection_rates ({len(injection_rates)}) must match "
+                             f"the number of actions ({num_actions}).")
+
+        self.injection_rates = np.array(injection_rates)
+
+        # We can also check if the values are within the valid action space bounds
+        if not np.all((self.injection_rates >= self._gym_action_space.low) &
+                      (self.injection_rates <= self._gym_action_space.high)):
+            print("Warning: Provided injection rates are outside the environment's action space bounds.")
+
+    def compute_action(self, observations: np.ndarray) -> np.ndarray:
+        # Always return the same, pre-defined injection rates
+        return self.injection_rates
+
+class SB3PolicyWrapper(ChlorinationControlPolicy):
+    def __init__(self, model, env):
+        super().__init__(env)
+        self.model = model
+
+    def compute_action(self, observations: np.ndarray) -> np.ndarray:
+        action, _ = self.model.predict(observations, deterministic=False)
+        return action
