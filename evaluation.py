@@ -33,6 +33,7 @@ def evaluate(policy: ChlorinationControlPolicy, env: WaterChlorinationEnv) -> di
 
     obs, _ = env.reset()
     steps = 0
+    print("Start simulation")
     while steps < 5000:
         action = policy(obs)
         actions.append(action)
