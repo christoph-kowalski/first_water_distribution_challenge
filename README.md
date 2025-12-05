@@ -1,3 +1,14 @@
+<h1>
+This repository was created by Christoph Kowalski and Jonas Schilin from the University of Bielefeld. 
+Our model performed best and therefore won the 1st AI for Drinking Water Chlorination Challenge @ IJCAI-2025. 
+Thank you for hosting this interesting competition! 
+The original challenge repository including the ranking can be found:
+<a href="https://github.com/WaterFutures/AI-for-Drinking-Water-Chlorination-Challenge-IJCAI-25">
+Challenge Repository
+</a>
+</h1>
+
+
 # 1st AI for Drinking Water Chlorination Challenge @ IJCAI-2025
 
 This challenge is about controlling the chlorination for mitigating and reacting to wastewater contamination events and other time-varying dynamics in a water distribution system simulation.
